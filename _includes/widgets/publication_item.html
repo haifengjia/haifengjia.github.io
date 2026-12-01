@@ -13,7 +13,7 @@
         <div class="col-md-9 col-xl-10 p-3 pl-md-0">
             <h5 class="mt-0 mb-1 font-weight-normal">{% if item.pub_venue_badge %}<span class="badge badge-pill badge-venue{% if item.pub_venue_rank %} badge-rank-{{ item.pub_venue_rank | downcase }}{% endif %} mr-2 align-text-bottom">{{ item.pub_venue_badge }}</span>{% endif %}{% if is_publication %}<span class="publication-title-times">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h5>
             <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} <span class="publication-time">{{ item.pub_date }}</span> {{ item.pub_last }}</p>
+            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {% include widgets/submission_status.html item=item status_class="publication-time" instance="desktop" %} {{ item.pub_last }}</p>
             <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
             
             {% include widgets/publication_links.html item=item %}
@@ -26,7 +26,13 @@
     <div class="w-100">
         <div class="d-flex align-items-start flex-column py-3 px-4">
             {% if item.cover %}
+            {% if item.cover_style %}
+            <div class="publication-mobile-cover rounded-sm mb-3 publication-art--{{ item.cover_style }}">
+                <img src="{{ item.cover | relative_url }}" alt="{{ item.title | escape }}" loading="lazy" decoding="async">
+            </div>
+            {% else %}
             <img src="{{ item.cover | relative_url }}" alt="{{ item.title | escape }}" class="publication-mobile-cover rounded-sm mb-3" loading="lazy" decoding="async">
+            {% endif %}
             {% else %}
             <svg class="bubble-visual-hash lazy publication-mobile-cover rounded-sm mb-3" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200" aria-hidden="true"></svg>
             {% endif %}
@@ -34,7 +40,7 @@
             <div>
                 <h5 class="mt-0 mb-1 font-weight-normal">{% if item.pub_venue_badge %}<span class="badge badge-pill badge-venue{% if item.pub_venue_rank %} badge-rank-{{ item.pub_venue_rank | downcase }}{% endif %} mr-2 align-text-bottom">{{ item.pub_venue_badge }}</span>{% endif %}{% if is_publication %}<span class="publication-title-times">{{ item.title }}</span>{% else %}{{ item.title }}{% endif %}</h5>
                 <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} <span class="publication-time">{{ item.pub_date }}</span> {{ item.pub_last }}</p>
+                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {% include widgets/submission_status.html item=item status_class="publication-time" instance="mobile" %} {{ item.pub_last }}</p>
                 <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
                 
                 {% include widgets/publication_links.html item=item %}

@@ -18,5 +18,6 @@ authors:
   - Cailian Chen
 links:
   - label: Paper
+    icon: pdf
     url: "#"
 ---

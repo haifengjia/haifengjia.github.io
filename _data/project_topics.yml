@@ -1,15 +1,15 @@
 topics:
   - id: embodied-ai
-    title: "Video Models and Spatial Intelligence"
+    title: "Video Generation Models & Spatial Intelligence"
     start_year: 2026
     end_year: "now"
     description: >-
-      We study video generation and interactive world models for coding, gaming, and robotics, alongside spatial intelligence for visual SLAM and navigation.
+      We study large language models for human activity recognition, video generation, and spatial intelligence for visual SLAM and navigation.
     ongoing_projects:
       - title: "Video Generation Models"
         role: "First Author"
-      - title: "Interactive World Models"
-        role: "First Author"
+      - title: "LLM-Powered HAR"
+        role: "Project Lead · First Author"
       - title: "Real-Time 4D Reconstruction for Teleoperation"
         role: "Project Lead · Co-First Author"
       - title: "Totally Edge-Offloaded vSLAM"
@@ -22,17 +22,16 @@ topics:
     start_year: 2024
     end_year: "now"
     description: >-
-      We study 3D/4D reconstruction and neural representations of both scenes and humans using multimodal observations, including radio and vision.
+      We study 3D/4D reconstruction and neural representations of both scenes and objects using multimodal observations, including radio and vision.
     publications:
       - key: 2026/2026-imwut-surfnehf
+        role: "First Author"
+      - key: 2027/2027-tmc-suram
         role: "First Author"
       - key: 2024/2024-globecom
         role: "First Author"
     ongoing_projects:
-      - title: "Large-Scale Outdoor Urban Mapping with Trees"
-        role: "First Author"
-        status: "Submission in Progress"
-      - title: "Indoor Multi-Media Scene Reconstruction for Wi-Fi"
+      - title: "Multi-Modal Indoor 3D Mapping for Wi-Fi"
         role: "First Author"
         status: "Submission in Progress"
       - title: "Real-Time 4D Reconstruction for Teleoperation"

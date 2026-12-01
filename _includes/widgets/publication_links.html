@@ -16,14 +16,16 @@
             {%- assign badge_class = 'pub-link-badge' -%}
             {%- if link.highlight -%}{%- assign badge_class = badge_class | append: ' pub-link-badge--highlight' -%}{%- endif -%}
         {%- endif -%}
+        {%- if link.theme == 'gold' -%}{%- assign badge_class = badge_class | append: ' pub-link-badge--gold' -%}{%- endif -%}
         {%- if href == '#' -%}
-        <span class="{{ badge_class }}">
+        <span class="{{ badge_class }}" aria-disabled="true">
         {%- elsif u contains '://' -%}
         <a class="{{ badge_class }}" href="{{ href }}" target="_blank" rel="noopener noreferrer">
         {%- else -%}
         <a class="{{ badge_class }}" href="{{ href }}">
         {%- endif -%}
             {%- case link.icon -%}
+                {%- when 'pdf' -%}<i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
                 {%- when 'acmdl' -%}<i class="ai ai-acmdl" aria-hidden="true"></i>
                 {%- when 'arxiv' -%}<i class="ai ai-arxiv" aria-hidden="true"></i>
                 {%- when 'ieee' -%}<i class="ai ai-ieee" aria-hidden="true"></i>

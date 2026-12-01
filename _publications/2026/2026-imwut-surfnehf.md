@@ -10,6 +10,7 @@ pub:            "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubi
 # Restore by appending: <span class="badge badge-pill badge-publication badge-rank-a badge-acceptance">Acceptance Rate: 24.5% (234/955)</span>
 pub_last:       '<span class="badge badge-pill badge-publication badge-rank-a">CCF A</span> <span class="badge badge-pill badge-publication badge-rank-a">JCR Q1</span>'
 pub_date:       "2026"
+pub_location:   "Shanghai, China"
 abstract: 
 cover: /assets/images/covers/SurfNeHF-cover-animation.gif
 authors:

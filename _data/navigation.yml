@@ -7,10 +7,8 @@ pages:
   url: /research
 - name: Publications
   url: /publications
-- name: Services
-  url: /services
-- name: Teaching
-  url: /teaching
+- name: Experience
+  url: /experience
 - name: Demo
   url: /demo
 # - name: Showcase

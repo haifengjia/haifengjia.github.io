@@ -1,6 +1,6 @@
 {% assign item = include.item %}
 <div class="publication-cover-zoom">
-    <div class="publication-cover-zoom__thumb-wrap">
+    <div class="publication-cover-zoom__thumb-wrap{% if item.cover_style %} publication-art--{{ item.cover_style }}{% endif %}">
         {%- if item.cover -%}
         <img data-src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="lazy w-100 rounded-sm publication-cover-zoom__thumb" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
         {%- else -%}
@@ -9,7 +9,9 @@
     </div>
     {%- if item.cover -%}
     <div class="publication-cover-zoom__flyout" aria-hidden="true">
+        {% if item.cover_style %}<div class="publication-art--{{ item.cover_style }}">{% endif %}
         <img data-src="{{ item.cover | relative_url }}" alt="" class="lazy publication-cover-zoom__flyout-img" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
+        {% if item.cover_style %}</div>{% endif %}
     </div>
     {%- endif -%}
 </div>

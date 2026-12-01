@@ -49,7 +49,7 @@ navbar_title: Research
                     <article class="research-ongoing-card">
                         <h3 class="research-ongoing-card__title">{{ project.title | escape }}</h3>
                         {% if project.role %}
-                        <span class="small font-weight-bold">{{ project.role | escape }}</span>
+                        {% include widgets/project_role.html role=project.role %}
                         {% endif %}
                         <span class="research-ongoing-card__status">{{ project.status | default: "Ongoing" | escape }}</span>
                     </article>

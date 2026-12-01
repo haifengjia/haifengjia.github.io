@@ -1,0 +1,6 @@
+{%- assign roles = include.role | split: ' · ' -%}
+<span class="project-role small font-weight-bold">
+    {%- for role in roles -%}
+    <span class="text-nowrap">{{ role | escape }}{% unless forloop.last %} ·{% endunless %}</span>{% unless forloop.last %} {% endunless %}
+    {%- endfor -%}
+</span>

@@ -1,0 +1,52 @@
+---
+layout: default
+title: Experience
+navbar_title: Experience
+---
+
+<section id="academic-service" class="experience-section my-3 bg-white shadow-sm rounded-sm" aria-labelledby="academic-service-heading">
+    <h2 id="academic-service-heading" class="h6 p-3 mb-0 border-bottom border-gray"><i class="fas fa-clipboard-check mr-1" aria-hidden="true"></i> Academic Service</h2>
+    <div class="px-3 pb-1">
+        {% assign service_years = site.data.services.academic_services | map: "date" | uniq | sort | reverse %}
+        {% for year in service_years %}
+        {% assign academic_services = site.data.services.academic_services | where: "date", year %}
+        {% for item in academic_services %}
+        <div class="my-2 d-flex align-items-center flex-wrap"{% unless item.date == previous_service_year %} id="year-{{ item.date }}"{% endunless %}>
+            <div class="pr-2">
+                {% if item.url %}<a class="badge badge-pill badge-venue mr-2 align-middle" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.venue | default: item.code }}</a>{% else %}<span class="badge badge-pill badge-venue mr-2 align-middle">{{ item.venue | default: item.code }}</span>{% endif %}<span class="align-middle">{{ item.title }}</span>
+            </div>
+            <div class="ml-auto mt-1 mt-sm-0 text-muted no-break"><i>{{ item.date }}</i></div>
+        </div>
+        {% assign previous_service_year = item.date %}
+        {% endfor %}
+        {% endfor %}
+    </div>
+</section>
+
+<section id="teaching-assistant" class="experience-section my-3 bg-white shadow-sm rounded-sm" aria-labelledby="teaching-assistant-heading">
+    <h2 id="teaching-assistant-heading" class="h6 p-3 mb-0 border-bottom border-gray"><i class="fas fa-chalkboard-teacher mr-1" aria-hidden="true"></i> Teaching Assistant @SJTU</h2>
+    <div class="px-3 pb-1">
+        {% for item in site.data.services.services %}
+        <div class="my-2 d-flex align-items-center flex-wrap">
+            <div class="pr-2">
+                <span class="badge badge-pill badge-venue mr-2 align-middle">{{ item.code }}</span><span class="align-middle">{{ item.title }}</span>
+            </div>
+            <div class="ml-auto mt-1 mt-sm-0 text-muted no-break"><i>{{ item.date }}</i></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="mentorship" class="experience-section my-3 bg-white shadow-sm rounded-sm" aria-labelledby="mentorship-heading">
+    <h2 id="mentorship-heading" class="h6 p-3 mb-0 border-bottom border-gray"><i class="fas fa-user-graduate mr-1" aria-hidden="true"></i> Mentorship <sup class="mentorship-open"><i class="fas fa-star badge-acceptance-star" aria-hidden="true"></i> Open for Graduate Application</sup></h2>
+    <div class="px-3 pb-1">
+        {% for person in site.data.services.mentorship %}
+        <div class="my-2 d-flex align-items-center flex-wrap">
+            <div class="pr-2">
+                <span class="badge badge-pill badge-venue mr-2 align-middle">{{ person.level }}</span><span class="align-middle">{% assign author = site.data.authors[person.name] %}{% if author.url %}<a class="text-body" href="{{ author.url }}" target="_blank" rel="noopener noreferrer">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}{% if person.star %}<sup class="mentorship-star"><i class="fas fa-star badge-acceptance-star" aria-hidden="true"></i></sup>{% endif %}{% if person.destination %}<span class="mentorship-next"><i class="fas fa-arrow-right" aria-hidden="true"></i>{{ person.destination }}</span>{% endif %}</span>
+            </div>
+            <div class="ml-auto mt-1 mt-sm-0 text-muted no-break"><i>{{ person.start }}~{{ person.end }}</i></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>

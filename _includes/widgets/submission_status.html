@@ -1,0 +1,18 @@
+{%- assign status_item = include.item -%}
+{%- if status_item.submission_history -%}
+{%- assign status_key = status_item.path | split: '/' | last | replace: '.md', '' -%}
+{%- capture history_id -%}submission-history-{{ status_key }}-{{ include.instance }}{%- endcapture -%}
+<span class="{{ include.status_class }} submission-status">
+    <button type="button" class="submission-history-trigger" data-submission-history="{{ history_id }}" aria-expanded="false" aria-describedby="{{ history_id }}">{{ status_item.pub_date }}</button>
+    <span id="{{ history_id }}" class="submission-history-popover" popover="manual" role="tooltip">
+        <span class="submission-history-heading">Submission history</span>
+        <span class="submission-history-list" role="list">
+            {%- for entry in status_item.submission_history -%}
+            <span class="submission-history-entry" role="listitem"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y/%m/%d' }}</time><span>{{ entry.event | escape }}</span></span>
+            {%- endfor -%}
+        </span>
+    </span>
+</span>
+{%- else -%}
+<span class="{{ include.status_class }}">{{ status_item.pub_date }}</span>
+{%- endif -%}

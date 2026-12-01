@@ -9,10 +9,16 @@
 {% assign pub_href = include.href | relative_url %}
 {% endif %}
 {% assign venue_badge = include.badge | default: item.pub_venue_badge %}
+{% assign card_note = item.compact_note | default: item.pub_location %}
+{% if item.submission_history %}
+<div class="publication-compact-card">
+<a class="publication-compact-card__link" href="{{ pub_href }}" title="{{ item.title }}">
+{% else %}
 <a class="publication-compact-card" href="{{ pub_href }}" title="{{ item.title }}">
-    <div class="publication-compact-card__cover">
+{% endif %}
+    <div class="publication-compact-card__cover{% if item.cover_style %} publication-art--{{ item.cover_style }}{% endif %}"{% if item.cover_background %} style="background: {{ item.cover_background }};"{% endif %}>
         {%- if item.cover -%}
-        <img data-src="{{ item.cover | relative_url }}" alt="" class="lazy publication-compact-card__img" src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
+        <img data-src="{{ item.cover | relative_url }}" alt="" class="lazy publication-compact-card__img"{% if item.cover_fit %} style="object-fit: {{ item.cover_fit }};"{% endif %} src="{{ '/assets/images/empty_300x200.png' | relative_url }}">
         {%- else -%}
         <svg class="bubble-visual-hash lazy publication-compact-card__img" data-bubble-visual-hash="{{ item.id }}" viewBox="0 0 300 200" aria-hidden="true"></svg>
         {%- endif -%}
@@ -26,7 +32,20 @@
         <span class="badge badge-pill badge-venue{% if item.pub_venue_rank %} badge-rank-{{ item.pub_venue_rank | downcase }}{% endif %} publication-compact-card__venue">{{ venue_badge }}</span>
         {% endif %}
         {% if include.role %}
-        <span class="small font-weight-bold">{{ include.role | escape }}</span>
+        {% include widgets/project_role.html role=include.role %}
+        {% endif %}
+        {% if item.pub_date == 'In submission' %}
+        {% unless item.submission_history %}
+        <span class="research-ongoing-card__status">{{ item.pub_date }}</span>
+        {% endunless %}
+        {% elsif card_note %}
+        <span class="research-ongoing-card__status publication-compact-card__location">{{ card_note | escape }}</span>
         {% endif %}
     </div>
 </a>
+{% if item.submission_history %}
+<div class="publication-compact-card__detail">
+    {% include widgets/submission_status.html item=item status_class="research-ongoing-card__status" instance="compact" %}
+</div>
+</div>
+{% endif %}

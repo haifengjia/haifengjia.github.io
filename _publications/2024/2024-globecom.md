@@ -8,8 +8,10 @@ selected:       true
 pub:            "IEEE Global Communications Conference (GLOBECOM)"
 pub_last:       '<span class="badge badge-pill badge-publication badge-rank-c">CCF C</span> <span class="badge badge-pill badge-publication badge-rank-b">TH-CPL B</span> <span class="badge badge-pill badge-publication badge-rank-b">CORE B</span>'
 pub_date:       "2024"
+pub_location:   "Cape Town, South Africa"
 abstract: 
-cover: /assets/images/covers/ray_tracing.png
+cover: /assets/images/covers/GLOBECOM-homepage-hd.gif
+cover_fit: contain
 authors:
   - Haifeng Jia
   - Xinyi Chen

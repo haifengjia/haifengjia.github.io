@@ -83,6 +83,15 @@ h2.research-topic-heading .badge-acceptance-star {
     color: #475569;
 }
 
+.project-role {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.3em;
+    width: 100%;
+    min-width: 0;
+}
+
 .research-ongoing-card__status {
     padding: 0.2rem 0.55rem;
     border-radius: 1rem;
@@ -131,6 +140,19 @@ h2.research-topic-heading .badge-acceptance-star {
     object-fit: cover;
     display: block;
     transition: transform 0.35s ease;
+}
+
+#project-urban-mapping .publication-compact-card__cover {
+    aspect-ratio: 5 / 4;
+}
+
+#project-urban-mapping .publication-compact-card__meta {
+    gap: 0.3rem;
+    padding: 0.35rem 0.5rem 0.4rem;
+}
+
+#project-urban-mapping .publication-compact-card__detail {
+    padding-bottom: 0.4rem;
 }
 
 .publication-compact-card:hover .publication-compact-card__img,
@@ -188,6 +210,92 @@ h2.research-topic-heading .badge-acceptance-star {
 .publication-compact-card__venue {
     font-size: 0.68rem;
     line-height: 1.2;
+}
+
+.publication-compact-card__link,
+.publication-compact-card__link:hover,
+.site-dark .publication-compact-card__link,
+.site-dark .publication-compact-card__link:hover {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.publication-compact-card__detail {
+    display: flex;
+    justify-content: center;
+    padding: 0 0.5rem 0.55rem;
+}
+
+.submission-history-trigger {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.submission-history-trigger:hover,
+.submission-history-trigger:focus-visible {
+    color: #e6ad4b;
+}
+
+.submission-history-trigger:focus-visible {
+    outline: 2px solid #e6ad4b;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.submission-history-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 0.8rem 1rem;
+    border: 1px solid #59452c;
+    border-radius: 0.5rem;
+    background: #151e2b;
+    color: #e8eef7;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: left;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.submission-history-heading {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: #e6ad4b;
+    font-weight: 700;
+}
+
+.submission-history-list {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.submission-history-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    white-space: nowrap;
+}
+
+.submission-history-entry time {
+    color: #9aadc4;
+    font-variant-numeric: tabular-nums;
+}
+
+.publication-compact-card__location {
+    padding: 0.2rem 0.4rem;
+    letter-spacing: 0;
+    white-space: nowrap;
 }
 
 .publication-entry:target {
@@ -784,6 +892,11 @@ div.lazy {
 }
 
 /* Full-page publication / research / demo timelines. */
+.experience-section,
+.experience-section [id^="year-"] {
+    scroll-margin-top: 5.5rem;
+}
+
 .page-timeline-entry {
     position: relative;
 }
@@ -1377,15 +1490,38 @@ body.site-dark {
 /* Emphasize released SurfNeHF resources wherever publication badges are reused. */
 .pub-link-badge.pub-link-badge--highlight,
 .site-dark .pub-link-badge.pub-link-badge--highlight {
-    color: #102033;
-    background-color: #fff;
-    border-color: #fff;
+    color: #0a1018;
+    background-color: #5aa2ff;
+    border-color: #5aa2ff;
 }
 .pub-link-badge.pub-link-badge--highlight:hover,
 .site-dark .pub-link-badge.pub-link-badge--highlight:hover {
-    color: #102033;
-    background-color: #e7f0fa;
-    border-color: #e7f0fa;
+    color: #0a1018;
+    background-color: #7bb6ff;
+    border-color: #7bb6ff;
+}
+
+/* SURaM resources use the warm gold of its urban and radio mapping cover. */
+.pub-link-badge.pub-link-badge--gold,
+.site-dark .pub-link-badge.pub-link-badge--gold {
+    color: #24180a;
+    background-color: #e6ad4b;
+    border-color: #e6ad4b;
+}
+.pub-link-badge.pub-link-badge--gold:hover,
+.site-dark .pub-link-badge.pub-link-badge--gold:hover {
+    color: #24180a;
+    background-color: #f2c46b;
+    border-color: #f2c46b;
+}
+
+.pub-link-badge.pub-link-badge--gold.pub-link-badge--muted,
+.pub-link-badge.pub-link-badge--gold.pub-link-badge--muted:hover,
+.site-dark .pub-link-badge.pub-link-badge--gold.pub-link-badge--muted,
+.site-dark .pub-link-badge.pub-link-badge--gold.pub-link-badge--muted:hover {
+    color: #9b825a;
+    background-color: rgba(230, 173, 75, 0.08);
+    border-color: #59452c;
 }
 
 /* Highlight the site owner on the publications page. */
