@@ -40,5 +40,5 @@ links:
     url: https://github.com/SJTU-NetSense-Lab/SURaM
   - label: arXiv
     icon: arxiv
-    url: "#"
+    url: https://arxiv.org/abs/2612.02258
 ---
