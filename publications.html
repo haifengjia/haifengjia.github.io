@@ -1,26 +1,57 @@
 ---
-layout: default
-title : Publications
-navbar_title: Publications
+layout: minimal
+title: Publications
 ---
 
-{% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.pub_year | default: item.date | date: '%Y'" %}
+<section class="paper-page">
+    <div class="paper-page__top">
+        <a class="back-link" href="{{ '/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to homepage</a>
+    </div>
 
-<div class="page-timeline" aria-label="Publications timeline">
+    <header class="paper-page__header">
+        <h1>Full Publication List</h1>
+    </header>
+
+    {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.pub_year | default: item.date | date: '%Y'" %}
     {% for year in pubs_by_year %}
-    <section class="row page-timeline-entry{% if forloop.first %} page-timeline-entry--first{% endif %}" id="year-{{ year.name }}">
-        <div class="col-lg-2 d-none d-lg-block page-timeline-rail" aria-hidden="true">
-            <span class="page-timeline-label">{{ year.name }}</span>
-            <span class="page-timeline-knot"></span>
-        </div>
-        <div class="col-lg-10 col-12 page-timeline-content pt-4">
-            <h2 class="d-lg-none page-timeline-mobile-label">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-sm">
+    <section class="paper-year">
+        <h2 class="paper-year__title">{{ year.name }}</h2>
+        <div class="paper-list">
             {% for item in year.items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
+            {% assign primary = item.links | first %}
+            <article class="paper-entry{% unless item.cover %} paper-entry--no-cover{% endunless %}">
+                <div class="paper-entry__body">
+                    <div class="pub__venue">
+                        {% if item.pub_venue_badge %}<span>{{ item.pub_venue_badge }}</span>{% endif %}
+                        {% if item.pub_date %}<span class="pub__year">{{ item.pub_date }}</span>{% endif %}
+                    </div>
+                    <h3 class="pub__title">
+                        {% if primary.url and primary.url != "#" %}
+                        {% if primary.url contains "://" %}
+                        <a href="{{ primary.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+                        {% else %}
+                        <a href="{{ primary.url | relative_url }}">{{ item.title }}</a>
+                        {% endif %}
+                        {% else %}
+                        {{ item.title }}
+                        {% endif %}
+                    </h3>
+                    <p class="pub__authors">{% include widgets/author_list.html authors=item.authors %}</p>
+                    <p class="pub__meta">{{ item.pub_display | default: item.pub }}</p>
+                    {% include widgets/minimal_publication_links.html item=item %}
+                </div>
+                {% if item.cover %}
+                <div class="paper-entry__cover"{% if item.cover_background %} style="background: {{ item.cover_background }};"{% endif %}>
+                    <img src="{{ item.cover | relative_url }}" alt="" loading="lazy" decoding="async"{% if item.cover_fit %} style="object-fit: {{ item.cover_fit }};"{% endif %}>
+                </div>
+                {% endif %}
+            </article>
             {% endfor %}
-        </div>
         </div>
     </section>
     {% endfor %}
-</div>
+
+    <div class="paper-page__bottom">
+        <a class="back-link" href="{{ '/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to homepage</a>
+    </div>
+</section>

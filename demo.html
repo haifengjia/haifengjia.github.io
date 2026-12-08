@@ -1,29 +1,5 @@
 ---
-layout: default
-title : Demo
-navbar_title: Demo
-lightweight: true
+layout: redirect
+title: Demo
+redirect_to: /
 ---
-
-{% assign demos_by_year = site.demos | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
-
-<div class="page-timeline" aria-label="Demos timeline">
-    {% for year in demos_by_year %}
-    <section class="row page-timeline-entry{% if forloop.first %} page-timeline-entry--first{% endif %}" id="year-{{ year.name }}">
-        <div class="col-lg-2 d-none d-lg-block page-timeline-rail" aria-hidden="true">
-            <span class="page-timeline-label">{{ year.name }}</span>
-            <span class="page-timeline-knot"></span>
-        </div>
-        <div class="col-lg-10 col-12 page-timeline-content pt-4">
-            <h2 class="d-lg-none page-timeline-mobile-label">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-sm">
-            {% for item in year.items %}
-                {% include widgets/demo_item.html item=item %}
-            {% endfor %}
-        </div>
-        </div>
-    </section>
-    {% endfor %}
-</div>
-
-<script defer src="{{ "/assets/js/demo.js" | relative_url }}?v=20261018-8"></script>

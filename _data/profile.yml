@@ -1,11 +1,14 @@
 primary_name: "Haifeng Jia 贾海峰"
 secondary_name: "Ethan"
 navbar_name: "Haifeng Ethan Jia"
+display_name: "Haifeng Jia"
+display_name_cn: "贾海峰"
 
 positions:
 - logo: /assets/images/badges/Sjtu-logo-standard-red.png  # Logo is optional
   name: Ph.D. Candidate @ Shanghai Jiao Tong University
 
+tagline: "I seek to enable intelligent agents to perceive, understand, and interact with the physical world."
 
 email: "ethanjia@sjtu.edu.cn"
 cv_link: "https://drive.google.com/file/d/1XBSilRWyBqBG7BVC6GVsOMSQLP0mBO2N/view?usp=sharing"
@@ -24,20 +27,15 @@ orcid: 0009-0001-7215-9075
 short_bio_text_justify: false
 short_bio: >-
   <p>
-  I am a 4th-year Ph.D. Candidate majoring in Information and Communication Engineering @Global College, Shanghai Jiao Tong University. I am from NetSense-Lab (Networking and Sensing Lab), led by Prof. <a href="https://yibopi.github.io/">Yibo Pi</a>. Prior to that, I got my Bachelor of Engineering (B.E.) degree also @Global College, Shanghai Jiao Tong University, majoring in Electrical and Computer Engineering.
+  I am a fourth-year Ph.D. candidate in Information and Communication Engineering at Global College, Shanghai Jiao Tong University, advised by Prof. <a href="https://yibopi.github.io/">Yibo Pi</a> in NetSense-Lab. Before that, I received my B.E. in Electrical and Computer Engineering from the same college.
   </p>
-  <p class="mb-2">
-  <strong class="research-interest-highlight">Research Interest: I study how intelligent agents understand and interact with the physical and virtual worlds.</strong>
+  <p>
+  My research lies at the intersection of intelligent agents, multimodal sensing, and 3D/4D reconstruction. I am currently exploring LLM/FM, video generation, and spatial intelligence for understanding and interacting with the physical and virtual worlds.
   </p>
-  <ul class="pl-3 mb-0">
-  <li>Large Language Models &amp; Foundation Models</li>
-  <li>Video Generation Models &amp; Spatial Intelligence</li>
-  <li>Multimodal 3D/4D Reconstruction</li>
-  </ul>
 
 portrait_url: /assets/images/photos/20250322.jpg
 portrait_caption: >-
-  Photo taken in 2025 spring
+  Photo taken in Shanghai, 2025 spring
 
 education:
 - name: Shanghai Jiao Tong University

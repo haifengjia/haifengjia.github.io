@@ -7,6 +7,7 @@ date: 2026/12/01
 pub_year: "2027-01-01"
 selected: true
 pub: "IEEE Transactions on Mobile Computing (TMC)"
+pub_display: "Submitted to IEEE Transactions on Mobile Computing (TMC)"
 pub_date: "In submission"
 submission_history:
   - date: "2026-12-01"

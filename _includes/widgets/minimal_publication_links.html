@@ -1,0 +1,27 @@
+{% assign pub = include.item %}
+<p class="pub__links">
+    {% for link in pub.links %}
+    {% case link.icon %}
+    {% when "pdf" %}{% assign icon = "fa-solid fa-file-pdf" %}
+    {% when "acmdl" %}{% assign icon = "ai ai-acmdl" %}
+    {% when "arxiv" %}{% assign icon = "ai ai-arxiv" %}
+    {% when "ieee" %}{% assign icon = "ai ai-ieee" %}
+    {% when "slides" %}{% assign icon = "fa-solid fa-file-powerpoint" %}
+    {% when "video" %}{% assign icon = "fa-solid fa-video" %}
+    {% when "gamepad" %}{% assign icon = "fa-solid fa-gamepad" %}
+    {% when "code" %}{% assign icon = "fa-solid fa-code" %}
+    {% when "github" %}{% assign icon = "fa-brands fa-github" %}
+    {% when "webpage" %}{% assign icon = "fa-solid fa-window-maximize" %}
+    {% when "demo" %}{% assign icon = "fa-solid fa-cube" %}
+    {% when "cite" %}{% assign icon = "fa-solid fa-quote-left" %}
+    {% else %}{% assign icon = "fa-solid fa-link" %}
+    {% endcase %}
+    {% if link.url == "#" %}
+    <span class="pub-link-muted" aria-disabled="true"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</span>
+    {% elsif link.url contains "://" %}
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</a>
+    {% else %}
+    <a href="{{ link.url | relative_url }}"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</a>
+    {% endif %}
+    {% endfor %}
+</p>

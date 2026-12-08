@@ -8,6 +8,7 @@ pub_year: "2027-01-01"
 selected: false
 pub: "ACM International Conference on Mobile Computing and Networking (MobiCom)"
 pub_date: "2027"
+cover: /assets/images/covers/wilam-cover.png
 pub_last: '<span class="badge badge-pill badge-publication badge-rank-a">CCF A</span> <span class="badge badge-pill badge-publication badge-rank-a">CORE A*</span>'
 authors:
   - Ruxin Wang

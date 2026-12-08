@@ -1,0 +1,19 @@
+#!/bin/zsh
+set -e
+
+cd "$(dirname "$0")/.."
+
+# Prefer the Homebrew Ruby used for the local preview setup.
+if command -v brew >/dev/null 2>&1; then
+    ruby_prefix="$(brew --prefix ruby@3.3 2>/dev/null || true)"
+    if [[ -n "$ruby_prefix" ]]; then
+        export PATH="$ruby_prefix/bin:$PATH"
+    fi
+fi
+
+if ! command -v bundle >/dev/null 2>&1; then
+    echo "Bundler not found. Install Ruby 3.3 first, then run: bundle install" >&2
+    exit 1
+fi
+
+exec bundle exec jekyll serve --livereload "$@"

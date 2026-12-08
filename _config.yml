@@ -36,6 +36,5 @@ plugins:
 
 collections:
   - publications
-  - news
   - demos
   - showcase

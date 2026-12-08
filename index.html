@@ -1,57 +1,208 @@
 ---
-layout: default
-title : Homepage
-navbar_title: Home
+layout: minimal
+title: Home
 ---
-{% assign _vm_hp = site.data.display.homepage.visitor_map %}
-{% assign vmp = _vm_hp.placement | default: "inline" | strip %}
-{% assign _vm_vid = _vm_hp.mapmyvisitors_site_id | default: "" | strip %}
-{% assign _vm_dual_visitors = false %}
-{% if vmp == "sidebar" and _vm_hp.enabled and _vm_vid != "" %}
-{% assign _vm_dual_visitors = true %}
-{% endif %}
-<div class="row homepage-layout">
-    <aside class="col-lg-2 mb-3 mb-lg-0 pr-lg-3 d-none d-lg-block homepage-contact-aside" aria-label="Contact sidebar">
-        <div class="homepage-contact-sidebar-sticky">
-            {% include widgets/contact_sidebar.html skip_visitor_script=_vm_dual_visitors %}
-        </div>
-    </aside>
-    <div class="col-lg-10 col-12 homepage-main-column">
-        {% include widgets/profile_card.html contacts_in_sidebar=true %}
 
-        {% include widgets/debug_repo_name.html %}
+<section class="hero">
+    <p class="hero__eyebrow">
+        {% for position in site.data.profile.positions %}
+        {{ position.name | replace: "@", "·" }}{% unless forloop.last %} · {% endunless %}
+        {% endfor %}
+    </p>
+    <h1>{{ site.data.profile.display_name | default: "Haifeng Jia" }}</h1>
+    <p class="hero__cn">{{ site.data.profile.display_name_cn }} · {{ site.data.profile.secondary_name }}</p>
+    <p class="hero__tagline">{{ site.data.profile.tagline }}</p>
 
-        {% include widgets/debug_url.html %}
-
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+    <div class="hero__links">
+        {% if site.data.profile.email %}
+        <a href="mailto:{{ site.data.profile.email | encode_email }}"><i class="fa-solid fa-envelope link-icon" aria-hidden="true"></i>Email</a>
         {% endif %}
+        {% if site.data.profile.gscholar %}
+        {% if site.data.profile.gscholar contains "scholar.google" %}
+        {% assign gscholar_url = site.data.profile.gscholar %}
+        {% else %}
+        {% assign gscholar_url = "https://scholar.google.com/citations?user=" | append: site.data.profile.gscholar %}
         {% endif %}
-
-        {% if site.data.display.homepage.show_experience %}
-        {% include widgets/experience_card.html %}
+        <a href="{{ gscholar_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-scholar link-icon" aria-hidden="true"></i>Google Scholar</a>
         {% endif %}
-
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
+        {% if site.data.profile.openreview %}
+        <a href="{{ site.data.profile.openreview | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines link-icon" aria-hidden="true"></i>OpenReview</a>
         {% endif %}
-
-        {% if vmp == "inline" %}
-        {% include widgets/home_visitor_map.html %}
-        {% elsif _vm_dual_visitors %}
-        <div class="d-lg-none">
-            {% include widgets/home_visitor_map.html map_host_suffix="stack" skip_script=true %}
-        </div>
+        {% if site.data.profile.github %}
+        <a href="https://github.com/{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github link-icon" aria-hidden="true"></i>GitHub</a>
+        {% endif %}
+        {% if site.data.profile.linkedin %}
+        <a href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin link-icon" aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+        {% if site.data.profile.xiaohongshu %}
+        <a href="{{ site.data.profile.xiaohongshu }}" target="_blank" rel="noopener noreferrer">
+            <svg class="link-icon link-icon--svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.405 9.879c0.002 0.016 0.01 0.02 0.07 0.019h0.725a0.797 0.797 0 0 0 0.78 -0.972 0.794 0.794 0 0 0 -0.884 -0.618 0.795 0.795 0 0 0 -0.692 0.794c0 0.101 -0.002 0.666 0.001 0.777zm-11.509 4.808c-0.203 0.001 -1.353 0.004 -1.685 0.003a2.528 2.528 0 0 1 -0.766 -0.126 0.025 0.025 0 0 0 -0.03 0.014L7.7 16.127a0.025 0.025 0 0 0 0.01 0.032c0.111 0.06 0.336 0.124 0.495 0.124 0.66 0.01 1.32 0.002 1.981 0 0.01 0 0.02 -0.006 0.023 -0.015l0.712 -1.545a0.025 0.025 0 0 0 -0.024 -0.036zM0.477 9.91c-0.071 0 -0.076 0.002 -0.076 0.01a0.834 0.834 0 0 0 -0.01 0.08c-0.027 0.397 -0.038 0.495 -0.234 3.06 -0.012 0.24 -0.034 0.389 -0.135 0.607 -0.026 0.057 -0.033 0.042 0.003 0.112 0.046 0.092 0.681 1.523 0.787 1.74 0.008 0.015 0.011 0.02 0.017 0.02 0.008 0 0.033 -0.026 0.047 -0.044 0.147 -0.187 0.268 -0.391 0.371 -0.606 0.306 -0.635 0.44 -1.325 0.486 -1.706 0.014 -0.11 0.021 -0.22 0.03 -0.33l0.204 -2.616 0.022 -0.293c0.003 -0.029 0 -0.033 -0.03 -0.034zm7.203 3.757a1.427 1.427 0 0 1 -0.135 -0.607c-0.004 -0.084 -0.031 -0.39 -0.235 -3.06a0.443 0.443 0 0 0 -0.01 -0.082c-0.004 -0.011 -0.052 -0.008 -0.076 -0.008h-1.48c-0.03 0.001 -0.034 0.005 -0.03 0.034l0.021 0.293c0.076 0.982 0.153 1.964 0.233 2.946 0.05 0.4 0.186 1.085 0.487 1.706 0.103 0.215 0.223 0.419 0.37 0.606 0.015 0.018 0.037 0.051 0.048 0.049 0.02 -0.003 0.742 -1.642 0.804 -1.765 0.036 -0.07 0.03 -0.055 0.003 -0.112zm3.861 -0.913h-0.872a0.126 0.126 0 0 1 -0.116 -0.178l1.178 -2.625a0.025 0.025 0 0 0 -0.023 -0.035l-1.318 -0.003a0.148 0.148 0 0 1 -0.135 -0.21l0.876 -1.954a0.025 0.025 0 0 0 -0.023 -0.035h-1.56c-0.01 0 -0.02 0.006 -0.024 0.015l-0.926 2.068c-0.085 0.169 -0.314 0.634 -0.399 0.938a0.534 0.534 0 0 0 -0.02 0.191 0.46 0.46 0 0 0 0.23 0.378 0.981 0.981 0 0 0 0.46 0.119h0.59c0.041 0 -0.688 1.482 -0.834 1.972a0.53 0.53 0 0 0 -0.023 0.172 0.465 0.465 0 0 0 0.23 0.398c0.15 0.092 0.342 0.12 0.475 0.12l1.66 -0.001c0.01 0 0.02 -0.006 0.023 -0.015l0.575 -1.28a0.025 0.025 0 0 0 -0.024 -0.035zm-6.93 -4.937H3.1a0.032 0.032 0 0 0 -0.034 0.033c0 1.048 -0.01 2.795 -0.01 6.829 0 0.288 -0.269 0.262 -0.28 0.262h-0.74c-0.04 0.001 -0.044 0.004 -0.04 0.047 0.001 0.037 0.465 1.064 0.555 1.263 0.01 0.02 0.03 0.033 0.051 0.033 0.157 0.003 0.767 0.009 0.938 -0.014 0.153 -0.02 0.3 -0.06 0.438 -0.132 0.3 -0.156 0.49 -0.419 0.595 -0.765 0.052 -0.172 0.075 -0.353 0.075 -0.533 0.002 -2.33 0 -4.66 -0.007 -6.991a0.032 0.032 0 0 0 -0.032 -0.032zm11.784 6.896c0 -0.014 -0.01 -0.021 -0.024 -0.022h-1.465c-0.048 -0.001 -0.049 -0.002 -0.05 -0.049v-4.66c0 -0.072 -0.005 -0.07 0.07 -0.07h0.863c0.08 0 0.075 0.004 0.075 -0.074V8.393c0 -0.082 0.006 -0.076 -0.08 -0.076h-3.5c-0.064 0 -0.075 -0.006 -0.075 0.073v1.445c0 0.083 -0.006 0.077 0.08 0.077h0.854c0.075 0 0.07 -0.004 0.07 0.07v4.624c0 0.095 0.008 0.084 -0.085 0.084 -0.37 0 -1.11 -0.002 -1.304 0 -0.048 0.001 -0.06 0.03 -0.06 0.03l-0.697 1.519s-0.014 0.025 -0.008 0.036c0.006 0.01 0.013 0.008 0.058 0.008 1.748 0.003 3.495 0.002 5.243 0.002 0.03 -0.001 0.034 -0.006 0.035 -0.033v-1.539zm4.177 -3.43c0 0.013 -0.007 0.023 -0.02 0.024 -0.346 0.006 -0.692 0.004 -1.037 0.004 -0.014 -0.002 -0.022 -0.01 -0.022 -0.024 -0.005 -0.434 -0.007 -0.869 -0.01 -1.303 0 -0.072 -0.006 -0.071 0.07 -0.07l0.733 -0.003c0.041 0 0.081 0.002 0.12 0.015 0.093 0.025 0.16 0.107 0.165 0.204 0.006 0.431 0.002 1.153 0.001 1.153zm2.67 0.244a1.953 1.953 0 0 0 -0.883 -0.222h-0.18c-0.04 -0.001 -0.04 -0.003 -0.042 -0.04V10.21c0 -0.132 -0.007 -0.263 -0.025 -0.394a1.823 1.823 0 0 0 -0.153 -0.53 1.533 1.533 0 0 0 -0.677 -0.71 2.167 2.167 0 0 0 -1 -0.258c-0.153 -0.003 -0.567 0 -0.72 0 -0.07 0 -0.068 0.004 -0.068 -0.065V7.76c0 -0.031 -0.01 -0.041 -0.046 -0.039H17.93s-0.016 0 -0.023 0.007c-0.006 0.006 -0.008 0.012 -0.008 0.023v0.546c-0.008 0.036 -0.057 0.015 -0.082 0.022h-0.95c-0.022 0.002 -0.028 0.008 -0.03 0.032v1.481c0 0.09 -0.004 0.082 0.082 0.082h0.913c0.082 0 0.072 0.128 0.072 0.128v1.148s0.003 0.117 -0.06 0.117h-1.482c-0.068 0 -0.06 0.082 -0.06 0.082v1.445s-0.01 0.068 0.064 0.068h1.457c0.082 0 0.076 -0.006 0.076 0.079v3.225c0 0.088 -0.007 0.081 0.082 0.081h1.43c0.09 0 0.082 0.007 0.082 -0.08v-3.27c0 -0.029 0.006 -0.035 0.033 -0.035l2.323 -0.003c0.098 0 0.191 0.02 0.28 0.061a0.46 0.46 0 0 1 0.274 0.407c0.008 0.395 0.003 0.79 0.003 1.185 0 0.259 -0.107 0.367 -0.33 0.367h-1.218c-0.023 0.002 -0.029 0.008 -0.028 0.033 0.184 0.437 0.374 0.871 0.57 1.303a0.045 0.045 0 0 0 0.04 0.026c0.17 0.005 0.34 0.002 0.51 0.003 0.15 -0.002 0.517 0.004 0.666 -0.01a2.03 2.03 0 0 0 0.408 -0.075c0.59 -0.18 0.975 -0.698 0.976 -1.313v-1.981c0 -0.128 -0.01 -0.254 -0.034 -0.38 0 0.078 -0.029 -0.641 -0.724 -0.998z" />
+            </svg>RedNote
+        </a>
+        {% endif %}
+        {% if site.data.profile.dblp %}
+        <a href="{{ site.data.profile.dblp | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book link-icon" aria-hidden="true"></i>DBLP</a>
+        {% endif %}
+        {% if site.data.profile.orcid %}
+        <a href="https://orcid.org/{{ site.data.profile.orcid }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-orcid link-icon" aria-hidden="true"></i>ORCID</a>
         {% endif %}
     </div>
-</div>
-{% if _vm_dual_visitors %}
-{% include widgets/home_visitor_map_dual_script.html %}
-{% endif %}
+</section>
+
+<section class="section about-section" id="about">
+    <div class="section__head">
+        <h2>About</h2>
+    </div>
+    <div class="section__body about__body">
+        <div class="about__text">
+            {{ site.data.profile.short_bio }}
+        </div>
+        {% if site.data.profile.portrait_url %}
+        <figure class="about__portrait">
+            <img src="{{ site.data.profile.portrait_url | relative_url }}" alt="Portrait of {{ site.data.profile.display_name | default: 'Haifeng Jia' }}" loading="eager" decoding="async">
+            {% if site.data.profile.portrait_caption %}
+            <figcaption>{{ site.data.profile.portrait_caption }}</figcaption>
+            {% endif %}
+        </figure>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section" id="publications">
+    <div class="section__head">
+        <h2>Proud Publications</h2>
+    </div>
+    <div class="section__body">
+        <p class="section__lead">A few papers I am especially proud of.</p>
+
+        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+        <div class="pub-list">
+            {% for item in pubs %}
+            {% assign primary = item.links | first %}
+            {% if primary.url contains "://" %}
+            {% assign primary_href = primary.url %}
+            {% assign primary_target = ' target="_blank" rel="noopener noreferrer"' %}
+            {% else %}
+            {% assign primary_href = primary.url | relative_url %}
+            {% assign primary_target = "" %}
+            {% endif %}
+            <article class="pub{% if item.cover %} pub--with-cover{% else %} pub--no-cover{% endif %}">
+                <div class="pub__body">
+                    <div class="pub__venue">
+                        {% if item.pub_venue_badge %}<span>{{ item.pub_venue_badge }}</span>{% endif %}
+                        {% if item.pub_date %}<span class="pub__year">{{ item.pub_date }}</span>{% endif %}
+                    </div>
+                    <h3 class="pub__title"><a href="{{ primary_href }}"{{ primary_target }}>{{ item.title }}</a></h3>
+                    <p class="pub__authors">{% include widgets/author_list.html authors=item.authors %}</p>
+                    <p class="pub__meta">{{ item.pub_display | default: item.pub }}</p>
+                    {% include widgets/minimal_publication_links.html item=item %}
+                </div>
+                {% if item.cover %}
+                <div class="pub__cover"{% if item.cover_background %} style="background: {{ item.cover_background }};"{% endif %}>
+                    <img src="{{ item.cover | relative_url }}" alt="" loading="lazy" decoding="async"{% if item.cover_fit %} style="object-fit: {{ item.cover_fit }};"{% endif %}>
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        <p class="pub-more"><a href="{{ '/publications.html' | relative_url }}">Click for full publication list <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    </div>
+</section>
+
+<section class="section" id="experience">
+    <div class="section__head">
+        <h2>Experience</h2>
+    </div>
+    <div class="section__body">
+        <div class="exp-grid">
+            <div class="exp-block exp-block--wide">
+                <h3>Education</h3>
+                <ul class="exp-list">
+                    {% for item in site.data.profile.education %}
+                    <li>
+                        <div class="exp__main">
+                            <span class="exp__title">{{ item.name }}</span>
+                            <span class="exp__sub">{{ item.position }}</span>
+                        </div>
+                        <span class="exp__date">{{ item.date }}</span>
+                    </li>
+                    {% endfor %}
+                    {% for item in site.data.profile.experience %}
+                    <li>
+                        <div class="exp__main">
+                            <span class="exp__title">{{ item.name }}</span>
+                            <span class="exp__sub">{{ item.position }}</span>
+                        </div>
+                        <span class="exp__date">{{ item.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="exp-block">
+                <h3>Academic Service</h3>
+                <ul class="exp-list">
+                    {% assign academic_services = site.data.services.academic_services | sort: "date" | reverse %}
+                    {% for item in academic_services %}
+                    <li>
+                        <div class="exp__main">
+                            <span class="exp__title">
+                                {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+                            </span>
+                            <span class="exp__sub">{{ item.venue | default: item.code }}</span>
+                        </div>
+                        <span class="exp__date">{{ item.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="exp-block">
+                <h3>Teaching</h3>
+                <ul class="exp-list">
+                    {% for item in site.data.services.services %}
+                    <li>
+                        <div class="exp__main">
+                            <span class="exp__title">{{ item.title }}</span>
+                            <span class="exp__sub">{{ item.code }} · {{ item.role }}</span>
+                        </div>
+                        <span class="exp__date">{{ item.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="exp-block">
+                <h3>Mentorship</h3>
+                <p class="exp-note">Open for graduate applications.</p>
+                <ul class="exp-list">
+                    {% for person in site.data.services.mentorship %}
+                    {% assign author = site.data.authors[person.name] %}
+                    <li>
+                        <div class="exp__main">
+                            <span class="exp__title">
+                                {% if author.url %}<a href="{{ author.url }}" target="_blank" rel="noopener noreferrer">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}
+                            </span>
+                            <span class="exp__sub">{{ person.level }}{% if person.destination %} · {{ person.destination }}{% endif %}</span>
+                        </div>
+                        <span class="exp__date">{{ person.start }}–{{ person.end }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="exp-block">
+                <h3>Honors &amp; Awards</h3>
+                <ul class="exp-list">
+                    {% for item in site.data.profile.awards %}
+                    <li>
+                        <span class="exp__title">{{ item.name }}</span>
+                        <span class="exp__date">{{ item.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
