@@ -8,6 +8,7 @@ pub_year:       "2027-01-01"
 selected:       true
 pub:            "IEEE International Conference on Computer Communications (INFOCOM)"
 pub_date:       "2027"
+cover:          /assets/images/covers/WiScout-homepage-hd.gif
 pub_last:       '<span class="badge badge-pill badge-publication badge-rank-a">CCF A</span> <span class="badge badge-pill badge-publication badge-rank-a">CORE A*</span>'
 abstract:
 authors:
