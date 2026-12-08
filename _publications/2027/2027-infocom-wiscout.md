@@ -16,7 +16,7 @@ authors:
   - Xingyuan Ding
   - Ruxin Wang
   - Minyang Qu
-  - Yibo Pi
+  - Yibo Pi#
   - Cailian Chen
 links:
   - label: Paper
