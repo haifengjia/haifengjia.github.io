@@ -21,6 +21,9 @@ links:
   - label: Paper
     icon: pdf
     url: "#"
+  - label: arXiv
+    icon: arxiv
+    url: "#"
   - label: Project Page
     icon: webpage
     url: "#"
