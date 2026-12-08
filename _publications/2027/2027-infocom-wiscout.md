@@ -12,8 +12,8 @@ cover:          /assets/images/covers/WiScout-homepage-hd.gif
 pub_last:       '<span class="badge badge-pill badge-publication badge-rank-a">CCF A</span> <span class="badge badge-pill badge-publication badge-rank-a">CORE A*</span>'
 abstract:
 authors:
-  - Haifeng Jia
-  - Xingyuan Ding
+  - Haifeng Jia*
+  - Xingyuan Ding*
   - Ruxin Wang
   - Minyang Qu
   - Yibo Pi#
