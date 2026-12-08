@@ -12,7 +12,7 @@ pub_last:       '<span class="badge badge-pill badge-publication badge-rank-a">C
 pub_date:       "2026"
 pub_location:   "Shanghai, China"
 abstract: 
-cover: /assets/images/covers/SurfNeHF-cover-animation.gif
+cover: /assets/images/covers/SurfNeHF-homepage-hd.gif
 authors:
   - Haifeng Jia
   - Xingyuan Ding
