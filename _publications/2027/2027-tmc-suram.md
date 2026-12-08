@@ -30,6 +30,9 @@ links:
   - label: Paper
     icon: pdf
     url: /assets/papers/SURaM_v1.pdf
+  - label: arXiv
+    icon: arxiv
+    url: https://arxiv.org/abs/2612.02258
   - label: Project Page
     icon: webpage
     theme: gold
@@ -39,7 +42,4 @@ links:
     highlight: true
     theme: gold
     url: https://github.com/SJTU-NetSense-Lab/SURaM
-  - label: arXiv
-    icon: arxiv
-    url: https://arxiv.org/abs/2612.02258
 ---
