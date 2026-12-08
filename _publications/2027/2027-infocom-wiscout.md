@@ -31,7 +31,6 @@ links:
   - label: Teaser
     icon: video
     url: https://docs.google.com/videos/d/1UlvmMn1oKDA4QcIQJRCcZKb4_QrBXJA5bgqL25oa9e0/play?usp=sharing
-    external_mark: true
   - label: Slides
     icon: slides
     url: "#"
