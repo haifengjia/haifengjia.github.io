@@ -519,7 +519,6 @@ p {
 .paper-page__header {
     max-width: 52rem;
     padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--line);
 }
 
 .paper-page__header .hero__eyebrow {
