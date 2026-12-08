@@ -19,7 +19,7 @@
     {% if link.url == "#" %}
     <span class="pub-link-muted" aria-disabled="true"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</span>
     {% elsif link.url contains "://" %}
-    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</a>
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}{% if link.external_mark %}<i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>{% endif %}</a>
     {% else %}
     <a href="{{ link.url | relative_url }}"><i class="{{ icon }} link-icon" aria-hidden="true"></i>{{ link.label }}</a>
     {% endif %}
