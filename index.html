@@ -80,6 +80,9 @@ title: Home
         <div class="pub-list">
             {% for item in pubs %}
             {% assign primary = item.links | first %}
+            {% assign primary_is_link = false %}
+            {% if primary.url and primary.url != "#" %}
+            {% assign primary_is_link = true %}
             {% if primary.url contains "://" %}
             {% assign primary_href = primary.url %}
             {% assign primary_target = ' target="_blank" rel="noopener noreferrer"' %}
@@ -87,13 +90,14 @@ title: Home
             {% assign primary_href = primary.url | relative_url %}
             {% assign primary_target = "" %}
             {% endif %}
+            {% endif %}
             <article class="pub{% if item.cover %} pub--with-cover{% else %} pub--no-cover{% endif %}">
                 <div class="pub__body">
                     <div class="pub__venue">
                         {% if item.pub_venue_badge %}<span>{{ item.pub_venue_badge }}</span>{% endif %}
                         {% if item.pub_date %}<span class="pub__year">{{ item.pub_date }}</span>{% endif %}
                     </div>
-                    <h3 class="pub__title"><a href="{{ primary_href }}"{{ primary_target }}>{{ item.title }}</a></h3>
+                    <h3 class="pub__title">{% if primary_is_link %}<a href="{{ primary_href }}"{{ primary_target }}>{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
                     <p class="pub__authors">{% include widgets/author_list.html authors=item.authors %}</p>
                     <p class="pub__meta">{{ item.pub_display | default: item.pub }}</p>
                     {% include widgets/minimal_publication_links.html item=item %}
