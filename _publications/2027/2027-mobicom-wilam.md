@@ -17,8 +17,4 @@ authors:
   - Minyang Qu
   - Yibo Pi
   - Cailian Chen
-links:
-  - label: Paper
-    icon: pdf
-    url: "#"
 ---
