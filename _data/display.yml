@@ -1,6 +1,7 @@
 homepage:
   show_experience: true
   show_selected_publications: true
+  show_profile_extras: false
   visitor_map:
     enabled: false
     placement: "sidebar"
