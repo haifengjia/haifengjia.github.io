@@ -19,6 +19,10 @@ title: Home
         {% if site.data.profile.email %}
         <a href="mailto:{{ site.data.profile.email | encode_email }}"><i class="fa-solid fa-envelope link-icon" aria-hidden="true"></i>Email</a>
         {% endif %}
+        {% if site.data.profile.linkedin %}
+        <a href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin link-icon" aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+        {% if site.data.display.homepage.show_profile_links %}
         {% if site.data.profile.gscholar %}
         {% if site.data.profile.gscholar contains "scholar.google" %}
         {% assign gscholar_url = site.data.profile.gscholar %}
@@ -33,14 +37,12 @@ title: Home
         {% if site.data.profile.github %}
         <a href="https://github.com/{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github link-icon" aria-hidden="true"></i>GitHub</a>
         {% endif %}
-        {% if site.data.profile.linkedin %}
-        <a href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin link-icon" aria-hidden="true"></i>LinkedIn</a>
-        {% endif %}
         {% if site.data.profile.dblp %}
         <a href="{{ site.data.profile.dblp | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book link-icon" aria-hidden="true"></i>DBLP</a>
         {% endif %}
         {% if site.data.profile.orcid %}
         <a href="https://orcid.org/{{ site.data.profile.orcid }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-orcid link-icon" aria-hidden="true"></i>ORCID</a>
+        {% endif %}
         {% endif %}
     </div>
 </section>
