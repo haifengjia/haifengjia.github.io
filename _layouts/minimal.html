@@ -41,7 +41,7 @@
                 {% else %}
                 <a href="{{ home_url }}#experience">Experience</a>
                 {% endif %}
-                {% if site.data.profile.cv_link %}
+                {% if site.data.profile.cv_link and site.data.display.homepage.show_profile_links %}
                 <a class="nav-cv" href="{{ site.data.profile.cv_link | escape }}" target="_blank" rel="noopener noreferrer" aria-label="CV (opens in a new tab)" title="Opens CV in a new tab">
                     <i class="fa-solid fa-file-arrow-down link-icon" aria-hidden="true"></i>CV<i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
                 </a>
