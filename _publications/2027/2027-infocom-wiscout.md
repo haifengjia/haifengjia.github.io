@@ -21,7 +21,7 @@ authors:
 links:
   - label: Paper
     icon: pdf
-    url: "#"
+    url: /assets/papers/WiScout_INFOCOM2027.pdf
   - label: arXiv
     icon: arxiv
     url: "#"
