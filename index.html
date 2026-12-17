@@ -22,7 +22,6 @@ title: Home
         {% if site.data.profile.linkedin %}
         <a href="https://www.linkedin.com/in/{{ site.data.profile.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin link-icon" aria-hidden="true"></i>LinkedIn</a>
         {% endif %}
-        {% if site.data.display.homepage.show_profile_links %}
         {% if site.data.profile.gscholar %}
         {% if site.data.profile.gscholar contains "scholar.google" %}
         {% assign gscholar_url = site.data.profile.gscholar %}
@@ -31,6 +30,7 @@ title: Home
         {% endif %}
         <a href="{{ gscholar_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google-scholar link-icon" aria-hidden="true"></i>Google Scholar</a>
         {% endif %}
+        {% if site.data.display.homepage.show_profile_links %}
         {% if site.data.profile.openreview %}
         <a href="{{ site.data.profile.openreview | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines link-icon" aria-hidden="true"></i>OpenReview</a>
         {% endif %}
@@ -144,6 +144,7 @@ title: Home
                 </ul>
             </div>
 
+            {% if site.data.display.homepage.show_profile_extras %}
             <div class="exp-block">
                 <h3>Academic Service</h3>
                 <ul class="exp-list">
@@ -176,6 +177,7 @@ title: Home
                     {% endfor %}
                 </ul>
             </div>
+            {% endif %}
 
             {% if site.data.display.homepage.show_profile_extras %}
             <div class="exp-block">
