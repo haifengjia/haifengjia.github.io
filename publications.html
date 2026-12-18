@@ -19,6 +19,12 @@ title: Publications
         <div class="paper-list">
             {% for item in year.items %}
             {% assign primary = item.links | first %}
+            {% assign arxiv_link = item.links | where: "icon", "arxiv" | first %}
+            {% if arxiv_link.url and arxiv_link.url != "#" %}
+            {% unless primary.url contains "://" %}
+            {% assign primary = arxiv_link %}
+            {% endunless %}
+            {% endif %}
             <article class="paper-entry{% unless item.cover %} paper-entry--no-cover{% endunless %}">
                 <div class="paper-entry__body">
                     <div class="pub__venue">

@@ -80,6 +80,12 @@ title: Home
         <div class="pub-list">
             {% for item in pubs %}
             {% assign primary = item.links | first %}
+            {% assign arxiv_link = item.links | where: "icon", "arxiv" | first %}
+            {% if arxiv_link.url and arxiv_link.url != "#" %}
+            {% unless primary.url contains "://" %}
+            {% assign primary = arxiv_link %}
+            {% endunless %}
+            {% endif %}
             {% assign primary_is_link = false %}
             {% if primary.url and primary.url != "#" %}
             {% assign primary_is_link = true %}
