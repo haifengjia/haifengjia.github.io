@@ -24,7 +24,7 @@ links:
     url: /assets/papers/WiScout_INFOCOM2027.pdf
   - label: arXiv
     icon: arxiv
-    url: "#"
+    url: https://arxiv.org/abs/2612.28046
   - label: Project Page
     icon: webpage
     url: "#"
