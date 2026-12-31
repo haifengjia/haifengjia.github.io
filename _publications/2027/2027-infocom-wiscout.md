@@ -26,8 +26,9 @@ links:
     icon: arxiv
     url: https://arxiv.org/abs/2612.28046
   - label: Project Page
+    highlight: true
     icon: webpage
-    url: "#"
+    url: /wiscout/
   - label: Teaser
     icon: video
     url: "#"

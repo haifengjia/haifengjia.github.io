@@ -1,0 +1,927 @@
+---
+layout: wiscout
+title: WiScout
+permalink: /wiscout/
+---
+
+{% assign pub = site.publications | where_exp: "item", "item.path contains '2027-infocom-wiscout'" | first %}
+{% assign fig = '/assets/images/wiscout/web' | relative_url %}
+{% assign hero = '/assets/images/wiscout/hero' | relative_url %}
+{% assign logo = '/assets/images/wiscout/logo.webp' | relative_url %}
+
+<header class="topbar" id="top">
+    <div class="topbar-inner">
+        <div class="brand">
+            <img class="brand-mark" src="{{ logo }}" alt="" width="34" height="34">
+            <div class="brand-copy">
+                <span class="brand-name">WiScout</span>
+                <span class="brand-sub">INFOCOM '27</span>
+            </div>
+        </div>
+        <nav class="project-nav" aria-label="Project navigation">
+            <a href="#overview">Overview</a>
+            <a href="#method-visual">Method</a>
+            <a href="#results-visual">Evaluation</a>
+            <a href="#citation">Citation</a>
+        </nav>
+        <a class="back-link" href="{{ '/' | relative_url }}">← Back to homepage</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-art" aria-hidden="true">
+        <img src="{{ hero }}/stage-walk.webp" alt="">
+        <img src="{{ hero }}/stage-visual.webp" alt="">
+        <img src="{{ hero }}/stage-radio.webp" alt="">
+    </div>
+    <div class="wrap">
+        <p class="hero-eyebrow">
+            <span class="hero-conference">IEEE INFOCOM 2027</span>
+            <span class="hero-conference-full">IEEE International Conference on Computer Communications · Honolulu, Hawaii, USA</span>
+            <span class="hero-pill">Acceptance Rate: 16.8% (400/2388)</span>
+        </p>
+        <p class="hero-project">
+            <img class="hero-project-mark" src="{{ logo }}" alt="" width="52" height="52">
+            <span>WiScout</span>
+        </p>
+        <h1>A <span class="hero-accent">Radio-Visual Digital Twin</span> for On-Site WiFi Deployment Planning</h1>
+        <p class="hero-summary">
+            Turning a single guided smartphone walkthrough into a metric-scale 3D visual twin, a relightable radio twin, and an optimized WiFi deployment plan within a routine site visit.
+        </p>
+        <div class="authors">
+            {% include widgets/author_list.html authors=pub.authors %}
+        </div>
+        <div class="affils">Shanghai Jiao Tong University</div>
+        <div class="btn-row" aria-label="Paper resources">
+            <a class="btn primary" href="{{ '/assets/papers/WiScout_INFOCOM2027.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                <span>Paper (PDF)</span>
+            </a>
+            <a class="btn secondary-accent" href="https://arxiv.org/abs/2612.28046" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>arXiv</span>
+            </a>
+            <a class="btn" href="#citation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v7H6c0 3 1 4 4 5v3c-5-1-7-4-7-9zm11 0h6v7h-4c0 3 1 4 4 5v3c-5-1-7-4-7-9z"/></svg>
+                <span>Cite</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="project-highlights" aria-label="Key evaluation metrics">
+    <div class="wrap highlight-grid">
+        <div>
+            <span>Unseen-AP RSSI error</span>
+            <strong>3.99 dB</strong>
+            <p class="highlight-detail">Median MAE across 3 scenes (best overall)</p>
+        </div>
+        <div>
+            <span>Visual twin accuracy</span>
+            <strong>0.19 m</strong>
+            <p class="highlight-detail">Mean ATE · 0.24 m Chamfer distance</p>
+        </div>
+        <div>
+            <span>End-to-end runtime</span>
+            <strong>~12 min</strong>
+            <p class="highlight-detail">5 visual · 3 radio · 4 planning (Doorway)</p>
+        </div>
+        <div>
+            <span>Planning speedup</span>
+            <strong>8×–19×</strong>
+            <p class="highlight-detail">4 min vs. 32 min (AutoBS) &amp; 76 min (AutoMS)</p>
+        </div>
+        <div>
+            <span>Sensing hardware</span>
+            <strong class="highlight-approach">1 Smartphone</strong>
+            <p class="highlight-detail">Monocular camera, IMU &amp; commodity WiFi</p>
+        </div>
+    </div>
+</div>
+
+<section class="overview" id="overview" aria-label="System overview">
+    <div class="wrap">
+        <h2 class="section-title">Overview</h2>
+        <div class="overview-grid">
+            <!-- Card 01: Simplified natural 2D occupancy grid + walking person with phone -->
+            <article class="viz-card">
+                <div class="viz-stage">
+                    <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                            <!-- Reusable miniature WiFi router icon (centered at 0,0) -->
+                            <g id="ws-router-gold">
+                                <line x1="-4.5" y1="-2" x2="-6.5" y2="-9" stroke="#f7d79d" stroke-width="1.35" stroke-linecap="round"/>
+                                <line x1="4.5" y1="-2" x2="6.5" y2="-9" stroke="#f7d79d" stroke-width="1.35" stroke-linecap="round"/>
+                                <rect x="-8" y="-2.5" width="16" height="6.8" rx="2" fill="#2c1942" stroke="#f7c87e" stroke-width="1.25"/>
+                                <circle cx="-3.5" cy="0.9" r="1" fill="#f7c87e"/>
+                                <circle cx="0" cy="0.9" r="1" fill="#8ee8cf"/>
+                                <circle cx="3.5" cy="0.9" r="1" fill="#d9b8ff"/>
+                            </g>
+                            <g id="ws-router-teal">
+                                <line x1="-4.5" y1="-2" x2="-6.5" y2="-9" stroke="#9bf0da" stroke-width="1.35" stroke-linecap="round"/>
+                                <line x1="4.5" y1="-2" x2="6.5" y2="-9" stroke="#9bf0da" stroke-width="1.35" stroke-linecap="round"/>
+                                <rect x="-8" y="-2.5" width="16" height="6.8" rx="2" fill="#182b30" stroke="#7fe3c4" stroke-width="1.25"/>
+                                <circle cx="-3.5" cy="0.9" r="1" fill="#7fe3c4"/>
+                                <circle cx="0" cy="0.9" r="1" fill="#f7c87e"/>
+                                <circle cx="3.5" cy="0.9" r="1" fill="#e5d0ff"/>
+                            </g>
+                        </defs>
+                        <text x="210" y="36" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#d8baff">2D Occupancy Grid · Guided Walkthrough</text>
+                        <!-- Live LOS-revealed occupancy grid populated by JS -->
+                        <g id="ws-occ-grid"></g>
+                        <!-- Two AP router beacons across the floorplan -->
+                        <circle id="ws-ap-pulse" cx="104" cy="96" r="10" fill="none" stroke="#e8a85e" stroke-width="1.3" opacity="0.55"/>
+                        <use href="#ws-router-gold" x="104" y="96"/>
+                        <circle id="ws-ap-pulse2" cx="219" cy="213" r="10" fill="none" stroke="#7fe3c4" stroke-width="1.3" opacity="0.5"/>
+                        <use href="#ws-router-teal" x="219" y="213"/>
+                        <!-- Natural guided path entering rooms via doorways -->
+                        <path id="ws-trail" d="" fill="none" stroke="#e8a85e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3"/>
+                        <path id="ws-fov" d="" fill="#c89cff" fill-opacity="0.32" stroke="#e5cfff" stroke-width="0.9"/>
+                        <circle id="ws-frontier" cx="290" cy="148" r="4.5" fill="#f472b6" stroke="#fff" stroke-width="1.1"/>
+                        <!-- Strictly upright, vertical smartphone icon (zero tilt/rotation) -->
+                        <g id="ws-person">
+                            <rect x="-5.5" y="-9.5" width="11" height="19" rx="2.5" fill="#171022" stroke="#f3e6ff" stroke-width="1.3"/>
+                            <rect x="-3.8" y="-6.6" width="7.6" height="12.2" rx="1" fill="#7c56bd"/>
+                            <line x1="-1.8" y1="-8" x2="1.8" y2="-8" stroke="#c89cff" stroke-width="0.9" stroke-linecap="round"/>
+                            <line x1="-1.8" y1="7.2" x2="1.8" y2="7.2" stroke="#f7c87e" stroke-width="1.1" stroke-linecap="round"/>
+                        </g>
+                        <!-- Clean centered occupancy/voxel legend (no arbitrary scale number) -->
+                        <g font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#cfb9eb">
+                            <rect x="74" y="281" width="9" height="9" rx="1.6" fill="#342254" stroke="#4d3573" stroke-width="0.8"/>
+                            <text x="87" y="289">Free</text>
+                            <rect x="128" y="281" width="9" height="9" rx="1.6" fill="#9a6be0" stroke="#d7baff" stroke-width="0.8"/>
+                            <text x="141" y="289">Occupied</text>
+                            <rect x="206" y="281" width="9" height="9" rx="1.6" fill="#160f22" stroke="#36284c" stroke-width="0.8"/>
+                            <text x="219" y="289">Unknown</text>
+                            <line x1="278" y1="285.5" x2="294" y2="285.5" stroke="#e8a85e" stroke-width="2" stroke-dasharray="3.5 2.5"/>
+                            <text x="299" y="289">Walk</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="viz-caption"><span class="num">01</span> Metric-Scale Dense Visual Twinning</div>
+            </article>
+
+            <!-- Card 02: 3D L-corner multi-ray reflection, diffuse scattering & occlusion -->
+            <article class="viz-card">
+                <div class="viz-stage">
+                    <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="wsApGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#f7c87e" stop-opacity="0.58"/>
+                                <stop offset="100%" stop-color="#c89cff" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="wsWallLeft" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#3c265e"/>
+                                <stop offset="100%" stop-color="#24153d"/>
+                            </linearGradient>
+                            <linearGradient id="wsWallRight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2f1c4b"/>
+                                <stop offset="100%" stop-color="#1b102e"/>
+                            </linearGradient>
+                            <linearGradient id="wsFloorGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2b1b45"/>
+                                <stop offset="100%" stop-color="#160d24"/>
+                            </linearGradient>
+                            <radialGradient id="wsBsdfLobe" cx="0%" cy="50%" r="100%">
+                                <stop offset="0%" stop-color="#c89cff" stop-opacity="0.5"/>
+                                <stop offset="100%" stop-color="#c89cff" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <text x="210" y="32" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.4" fill="#d8baff">3D L-Corner · LOS, Reflection &amp; Scattering</text>
+
+                        <!-- 3D L-shaped floor slab -->
+                        <polygon points="54,196 188,126 364,188 296,226 206,192 128,236" fill="url(#wsFloorGrad)" stroke="#6d4c9c" stroke-width="1.4" stroke-linejoin="round"/>
+                        <g stroke="#4a336e" stroke-width="0.6" opacity="0.55">
+                            <line x1="94" y1="175" x2="166" y2="214"/>
+                            <line x1="136" y1="154" x2="206" y2="192"/>
+                            <line x1="188" y1="126" x2="188" y2="182"/>
+                            <line x1="240" y1="145" x2="180" y2="177"/>
+                            <line x1="298" y1="166" x2="236" y2="201"/>
+                        </g>
+                        <!-- Slab thickness -->
+                        <polygon points="54,196 128,236 128,246 54,206" fill="#180e29" stroke="#533978" stroke-width="0.9"/>
+                        <polygon points="128,236 206,192 206,202 128,246" fill="#120b1f" stroke="#472f69" stroke-width="0.9"/>
+                        <polygon points="206,192 296,226 296,236 206,202" fill="#180e29" stroke="#533978" stroke-width="0.9"/>
+                        <polygon points="296,226 364,188 364,198 296,236" fill="#120b1f" stroke="#472f69" stroke-width="0.9"/>
+
+                        <!-- Outer 3D back walls -->
+                        <polygon points="54,114 188,44 188,126 54,196" fill="url(#wsWallLeft)" stroke="#9a74d1" stroke-width="1.2" stroke-linejoin="round"/>
+                        <polygon points="188,44 364,106 364,188 188,126" fill="url(#wsWallRight)" stroke="#8561bd" stroke-width="1.2" stroke-linejoin="round"/>
+                        <polyline points="54,114 188,44 364,106" fill="none" stroke="#d9baff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="188" y1="44" x2="188" y2="126" stroke="#c89cff" stroke-width="1.15" opacity="0.62"/>
+
+                        <!-- BSDF diffuse scattering glow + fan rays on right-back wall -->
+                        <ellipse id="ws-rt-lobe" cx="242" cy="112" rx="26" ry="15" transform="rotate(-14 242 112)" fill="url(#wsBsdfLobe)" opacity="0.85"/>
+                        <g id="ws-rt-scatter" stroke="#c89cff" stroke-width="1.15" stroke-linecap="round" opacity="0.82">
+                            <line x1="242" y1="104" x2="262" y2="132"/>
+                            <line x1="242" y1="104" x2="278" y2="126"/>
+                            <line x1="242" y1="104" x2="246" y2="138"/>
+                            <line x1="242" y1="104" x2="226" y2="130"/>
+                        </g>
+
+                        <!-- Inner L-corner partition (partial height, creates occlusion) -->
+                        <polygon points="206,144 252,160 252,208 206,192" fill="#2e1d4a" stroke="#9e78d4" stroke-width="1.15" stroke-linejoin="round"/>
+                        <polygon points="188,154 206,144 206,192 188,202" fill="#1e1233" stroke="#7c59b0" stroke-width="1" stroke-linejoin="round"/>
+                        <polygon points="188,154 206,144 252,160 234,170" fill="#4f357a" stroke="#cdafff" stroke-width="1" stroke-linejoin="round"/>
+
+                        <!-- Multiple 3D propagation rays -->
+                        <!-- 1) Direct LOS / occluded segment -->
+                        <line id="ws-rt-los" x1="118" y1="126" x2="296" y2="188" stroke="#7fe3c4" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 3"/>
+                        <line id="ws-rt-blk" x1="118" y1="126" x2="218" y2="164" stroke="#ff8282" stroke-width="1.6" stroke-dasharray="3.5 3.5" opacity="0"/>
+                        <g id="ws-rt-x" transform="translate(218,164)" opacity="0">
+                            <path d="M-4.5,-4.5 L4.5,4.5 M4.5,-4.5 L-4.5,4.5" stroke="#ff7c7c" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                        <!-- 2) Primary upper specular reflection off right-back wall -->
+                        <line id="ws-rt-b1a" x1="118" y1="126" x2="242" y2="104" stroke="#f7c87e" stroke-width="2" stroke-linecap="round"/>
+                        <line id="ws-rt-b1b" x1="242" y1="104" x2="296" y2="188" stroke="#f7c87e" stroke-width="2" stroke-linecap="round"/>
+                        <circle id="ws-rt-hit" cx="242" cy="104" r="4" fill="#f7c87e" stroke="#fff" stroke-width="1"/>
+                        <!-- 3) Secondary reflection off left-back corner wall -->
+                        <line id="ws-rt-b2a" x1="118" y1="126" x2="154" y2="86" stroke="#f0a66e" stroke-width="1.45" stroke-linecap="round" opacity="0.88"/>
+                        <line id="ws-rt-b2b" x1="154" y1="86" x2="296" y2="188" stroke="#f0a66e" stroke-width="1.45" stroke-linecap="round" opacity="0.88"/>
+                        <circle id="ws-rt-hit2" cx="154" cy="86" r="3.2" fill="#f0a66e" stroke="#fff" stroke-width="0.9"/>
+                        <!-- 4) Tertiary bounce off far right-back wall -->
+                        <line id="ws-rt-b3a" x1="118" y1="126" x2="312" y2="122" stroke="#e0b277" stroke-width="1.35" stroke-linecap="round" opacity="0.78"/>
+                        <line id="ws-rt-b3b" x1="312" y1="122" x2="296" y2="188" stroke="#e0b277" stroke-width="1.35" stroke-linecap="round" opacity="0.78"/>
+                        <circle id="ws-rt-hit3" cx="312" cy="122" r="2.9" fill="#e0b277" stroke="#fff" stroke-width="0.8"/>
+
+                        <!-- Animated energy packets -->
+                        <circle id="ws-rt-pkt1" cx="0" cy="0" r="2.8" fill="#c7fff0"/>
+                        <circle id="ws-rt-pkt2" cx="0" cy="0" r="3.1" fill="#ffe6ba"/>
+                        <circle id="ws-rt-pkt3" cx="0" cy="0" r="2.6" fill="#ffd2ab"/>
+
+                        <!-- Movable WiFi router icon (AP) -->
+                        <g id="ws-rt-ap" transform="translate(118,126)">
+                            <circle r="21" fill="url(#wsApGlow)"/>
+                            <use href="#ws-router-gold" transform="scale(1.18)"/>
+                            <text y="-15" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600" fill="#ffe1b0">AP</text>
+                        </g>
+
+                        <!-- UE smartphone -->
+                        <g transform="translate(296,188)">
+                            <rect x="-5.5" y="-9.5" width="11" height="19" rx="2.2" fill="#171022" stroke="#d5b8ff" stroke-width="1.3"/>
+                            <rect x="-3.4" y="-6.2" width="6.8" height="10" rx="0.7" fill="#c89cff" fill-opacity="0.7"/>
+                            <text y="21" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.2" fill="#e5d0ff">UE</text>
+                        </g>
+
+                        <!-- Compact legend pills -->
+                        <g font-family="ui-monospace, Menlo, monospace" font-size="8.7">
+                            <rect id="ws-rt-bsdf" x="48" y="264" width="154" height="30" rx="6" fill="#27193b" stroke="#c89cff" stroke-width="1.25"/>
+                            <text x="125" y="282.5" text-anchor="middle" fill="#ebd9ff">Specular + Scattering</text>
+                            <path d="M206 279 L224 279" stroke="#e8a85e" stroke-width="1.4"/>
+                            <rect x="228" y="264" width="144" height="30" rx="6" fill="#201630" stroke="#e8a85e" stroke-width="1.2"/>
+                            <text x="300" y="282.5" text-anchor="middle" fill="#f8d29d">∇ L1 Signal Loss</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="viz-caption"><span class="num">02</span> AP-Differentiable &amp; Relightable</div>
+            </article>
+
+            <!-- Card 03: Fair convergence comparison with recognizable WiFi router icons -->
+            <article class="viz-card">
+                <div class="viz-stage">
+                    <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="wsOptGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#f5c07a" stop-opacity="0.72"/>
+                                <stop offset="55%" stop-color="#b56df5" stop-opacity="0.34"/>
+                                <stop offset="100%" stop-color="#5b2ea6" stop-opacity="0"/>
+                            </radialGradient>
+                            <clipPath id="wsBbClip">
+                                <rect x="28" y="68" width="166" height="138" rx="6"/>
+                            </clipPath>
+                            <clipPath id="wsOptClip">
+                                <rect x="226" y="68" width="166" height="138" rx="6"/>
+                            </clipPath>
+                        </defs>
+                        <text x="111" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#d9a5c7">Black-Box Search</text>
+                        <text x="309" y="42" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#f7c87e">WiScout (Ours)</text>
+                        <text id="ws-bb-score" x="111" y="58" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#e6b7ce">S=0.56</text>
+                        <text id="ws-ws-score" x="309" y="58" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#8ee8cf">S=0.99</text>
+
+                        <!-- Left floorplan: Black-Box Search -->
+                        <rect x="28" y="68" width="166" height="138" rx="6" fill="#1d142c" stroke="#62467c" stroke-width="1.3"/>
+                        <g stroke="#503a6b" stroke-width="1.5" stroke-linecap="round">
+                            <line x1="28" y1="138" x2="96" y2="138"/>
+                            <line x1="126" y1="138" x2="194" y2="138"/>
+                            <line x1="112" y1="68" x2="112" y2="112"/>
+                        </g>
+                        <g clip-path="url(#wsBbClip)">
+                            <circle id="ws-bb-glow1" cx="66" cy="112" r="40" fill="url(#wsOptGlow)" opacity="0.72"/>
+                            <circle id="ws-bb-glow2" cx="102" cy="140" r="40" fill="url(#wsOptGlow)" opacity="0.72"/>
+                        </g>
+                        <path id="ws-bb-trail1" d="" fill="none" stroke="#d9a5c7" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.8"/>
+                        <path id="ws-bb-trail2" d="" fill="none" stroke="#9ec9e6" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="0.8"/>
+                        <g id="ws-bb-ap1" transform="translate(66,112)">
+                            <use href="#ws-router-gold" transform="scale(0.95)"/>
+                        </g>
+                        <g id="ws-bb-ap2" transform="translate(102,140)">
+                            <use href="#ws-router-teal" transform="scale(0.95)"/>
+                        </g>
+                        <text id="ws-bb-ch" x="111" y="220" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#e8b3a8">Ch 36 · 36</text>
+
+                        <!-- Right floorplan: WiScout (Ours) -->
+                        <rect x="226" y="68" width="166" height="138" rx="6" fill="#1d142c" stroke="#9d6fe0" stroke-width="1.5"/>
+                        <g stroke="#6a4d96" stroke-width="1.5" stroke-linecap="round">
+                            <line x1="226" y1="138" x2="294" y2="138"/>
+                            <line x1="324" y1="138" x2="392" y2="138"/>
+                            <line x1="310" y1="68" x2="310" y2="112"/>
+                        </g>
+                        <g clip-path="url(#wsOptClip)">
+                            <circle id="ws-pl-glow1" cx="282" cy="124" r="56" fill="url(#wsOptGlow)"/>
+                            <circle id="ws-pl-glow2" cx="354" cy="170" r="56" fill="url(#wsOptGlow)"/>
+                        </g>
+                        <path id="ws-ws-trail1" d="" fill="none" stroke="#f7c87e" stroke-width="1.6" stroke-linejoin="miter" stroke-dasharray="3 2.2"/>
+                        <path id="ws-ws-trail2" d="" fill="none" stroke="#7fe3c4" stroke-width="1.6" stroke-linejoin="miter" stroke-dasharray="3 2.2"/>
+                        <g id="ws-pl-ap1" transform="translate(282,124)">
+                            <use href="#ws-router-gold" transform="scale(1.0)"/>
+                        </g>
+                        <g id="ws-pl-ap2" transform="translate(354,170)">
+                            <use href="#ws-router-teal" transform="scale(1.0)"/>
+                        </g>
+                        <text id="ws-ws-ch" x="309" y="220" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#8ee8cf">Ch 36 · 149</text>
+
+                        <!-- Shared convergence timeline axis -->
+                        <g font-family="ui-monospace, Menlo, monospace">
+                            <line x1="44" y1="294" x2="384" y2="294" stroke="#4f3b69" stroke-width="1"/>
+                            <line x1="44" y1="242" x2="44" y2="294" stroke="#4f3b69" stroke-width="1"/>
+                            <line x1="44" y1="247" x2="384" y2="247" stroke="#36284d" stroke-width="0.8" stroke-dasharray="3 3"/>
+                            <path id="ws-cv-bb-line" d="" fill="none" stroke="#d9a5c7" stroke-width="1.8" stroke-linecap="round"/>
+                            <path id="ws-cv-ws-line" d="" fill="none" stroke="#f7c87e" stroke-width="2.2" stroke-linecap="round"/>
+                            <line id="ws-cv-cursor" x1="115" y1="240" x2="115" y2="296" stroke="#c89cff" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+                            <circle id="ws-cv-bb-dot" cx="115" cy="272" r="3.4" fill="#d9a5c7" stroke="#181024" stroke-width="1"/>
+                            <circle id="ws-cv-ws-dot" cx="115" cy="246" r="3.6" fill="#f7c87e" stroke="#181024" stroke-width="1"/>
+                            <text x="38" y="250" text-anchor="end" font-size="7.8" fill="#a896c0">1.0</text>
+                            <text x="38" y="294" text-anchor="end" font-size="7.8" fill="#a896c0">0.3</text>
+                            <text x="44" y="307" font-size="8.2" fill="#a896c0">Iter 0</text>
+                            <text id="ws-cv-time" x="214" y="307" text-anchor="middle" font-size="8.8" fill="#e5d0ff">Iter 8</text>
+                            <text x="384" y="307" text-anchor="end" font-size="8.2" fill="#a896c0">Iter 24</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="viz-caption"><span class="num">03</span> Differentiable WiFi Deployment Planning</div>
+            </article>
+        </div>
+        <p class="overview-note">
+            WiScout closes the loop from guided smartphone walkthrough to relightable RF twin and gradient-based AP placement, channel, and power planning.
+        </p>
+    </div>
+</section>
+
+<section class="block block--alt" id="abstract">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Abstract</span>
+            <h2 class="section-title">From Single-Modality Surveys to On-Site Radio-Visual Twins</h2>
+        </div>
+        <div class="abstract-layout">
+            <div class="prose">
+                <p>
+                    WiFi deployment planning traditionally requires technicians to evaluate candidate access point (AP) placements using prior layout information. Recent wireless digital twins enable site-specific propagation modeling and deployment optimization, but often depend on specialized sensing hardware or involve lengthy computation.
+                </p>
+                <p>
+                    We present <strong>WiScout</strong>, an on-site radio-visual digital twinning system built around the monocular camera, inertial measurement unit, and commodity WiFi interface of a base-model smartphone. During a guided walkthrough, WiScout progressively reconstructs a metric-scale dense visual twin and plans successive trajectory segments according to visual and radio informativeness. Using the recovered geometry, it learns a relightable and AP-differentiable radio twin that faithfully predicts RSSI values under unseen AP placements without retraining and enables efficient gradient-based deployment optimization.
+                </p>
+                <p>
+                    We evaluate WiScout through software-in-the-loop execution in three real-world indoor scenes. It achieves mean trajectory and Chamfer distance errors of <strong>0.19 m</strong> and <strong>0.24 m</strong>, respectively, and outperforms state-of-the-art baselines on unseen-AP RSSI prediction in every scene, with a median error of <strong>3.99 dB</strong> across scenes. In the Doorway scenario, the complete workflow produces a deployment plan achieving nearly 100% coverage in about <strong>12 min</strong>.
+                </p>
+            </div>
+            <!-- Redesigned cohesive SVG system architecture diagram with custom icons & curved closed-loop arrows -->
+            <figure class="fw-diagram" aria-label="WiScout vertical two-stage system architecture diagram">
+                <svg viewBox="0 0 540 546" class="fw-svg" role="img" aria-labelledby="ws-arch-title">
+                    <title id="ws-arch-title">WiScout two-stage radio-visual digital twinning architecture</title>
+                    <defs>
+                        <linearGradient id="fwHead1" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#4852c2"/>
+                            <stop offset="100%" stop-color="#6948c7"/>
+                        </linearGradient>
+                        <linearGradient id="fwHead2" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#7c36a8"/>
+                            <stop offset="100%" stop-color="#aa3c86"/>
+                        </linearGradient>
+                        <linearGradient id="fwBridgeGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#5d4bc7"/>
+                            <stop offset="100%" stop-color="#963992"/>
+                        </linearGradient>
+                        <marker id="fwArrIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                            <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#544ac0"/>
+                        </marker>
+                        <marker id="fwArrViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                            <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#7c3eb0"/>
+                        </marker>
+                        <marker id="fwArrPlum" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                            <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="#9c357c"/>
+                        </marker>
+                        <filter id="fwShadow" x="-4%" y="-4%" width="108%" height="112%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2c1d45" flood-opacity="0.08"/>
+                        </filter>
+                    </defs>
+
+                    <!-- ============ STAGE 1: VISUAL TWINNING ============ -->
+                    <rect x="12" y="10" width="516" height="232" rx="14" fill="#f3f4fd" stroke="#5b61cf" stroke-width="1.6" filter="url(#fwShadow)"/>
+                    <path d="M12,24 a14,14 0 0,1 14,-14 h488 a14,14 0 0,1 14,14 v22 h-516 z" fill="url(#fwHead1)"/>
+                    <text x="28" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1)  Metric-Scale Dense Visual Twinning</text>
+
+                    <!-- Left: Guided Walkthrough card with user+phone icon -->
+                    <rect x="30" y="64" width="166" height="132" rx="10" fill="#ffffff" stroke="#c7ccf2" stroke-width="1.2"/>
+                    <g transform="translate(50,82)">
+                        <circle cx="0" cy="-4" r="4.5" fill="#4f56c4"/>
+                        <path d="M-7,7 C-7,2 -4,0.5 0,0.5 C4,0.5 7,2 7,7 Z" fill="#777ce0"/>
+                        <rect x="7" y="-2" width="5" height="8" rx="1" fill="#1e224d" stroke="#4f56c4" stroke-width="0.9"/>
+                    </g>
+                    <text x="67" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#323996">Guided Walkthrough</text>
+                    <text x="67" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#6d74b0">Base-model smartphone</text>
+
+                    <!-- 3 sensor rows with vertically centered, crisp icons -->
+                    <g transform="translate(42,108)">
+                        <rect width="142" height="23" rx="5" fill="#eef0fc"/>
+                        <rect x="7" y="6.5" width="13" height="10" rx="2" fill="none" stroke="#4952c2" stroke-width="1.35"/>
+                        <circle cx="13.5" cy="11.5" r="2.2" fill="none" stroke="#4952c2" stroke-width="1.25"/>
+                        <text x="27" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#2e357a">Camera</text>
+                        <text x="134" y="15" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#5b629e">→ Video</text>
+                    </g>
+                    <g transform="translate(42,136)">
+                        <rect width="142" height="23" rx="5" fill="#eef0fc"/>
+                        <!-- 3D IMU coordinate frame with crisp arrowheads on all three axes -->
+                        <g fill="none" stroke="#4952c2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="13" y1="13.2" x2="13" y2="5.6"/>
+                            <polyline points="11.1,7.5 13,5.4 14.9,7.5"/>
+                            <line x1="13" y1="13.2" x2="20.4" y2="13.2"/>
+                            <polyline points="18.5,11.3 20.6,13.2 18.5,15.1"/>
+                            <line x1="13" y1="13.2" x2="7.7" y2="17.2"/>
+                            <polyline points="7.5,14.9 7.5,17.4 10,17.3"/>
+                        </g>
+                        <circle cx="13" cy="13.2" r="1.4" fill="#4952c2"/>
+                        <text x="27" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#2e357a">IMU</text>
+                        <text x="134" y="15" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#5b629e">→ Navigation</text>
+                    </g>
+                    <g transform="translate(42,164)">
+                        <rect width="142" height="23" rx="5" fill="#eef0fc"/>
+                        <!-- Centered WiFi waves aligned to the exact row midline (y=11.5) -->
+                        <path d="M7.2,10.8 a8.2,8.2 0 0,1 12.6,0 M9.6,13.2 a4.9,4.9 0 0,1 7.8,0" fill="none" stroke="#4952c2" stroke-width="1.35" stroke-linecap="round"/>
+                        <circle cx="13.5" cy="15.3" r="1.35" fill="#4952c2"/>
+                        <text x="27" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#2e357a">WiFi NIC</text>
+                        <text x="134" y="15" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#5b629e">→ RSSI</text>
+                    </g>
+
+                    <!-- Smooth curved forward arrows from Walkthrough to Right Pipeline -->
+                    <path d="M196,120 C226,120 226,86 266,86" fill="none" stroke="#544ac0" stroke-width="1.6" marker-end="url(#fwArrIndigo)"/>
+                    <path d="M196,147 C226,147 226,138 266,138" fill="none" stroke="#544ac0" stroke-width="1.6" marker-end="url(#fwArrIndigo)"/>
+                    <path d="M196,175 C226,175 226,189 266,189" fill="none" stroke="#544ac0" stroke-width="1.6" marker-end="url(#fwArrIndigo)"/>
+
+                    <!-- Right pipeline modules with icons -->
+                    <g transform="translate(268,66)">
+                        <rect width="234" height="39" rx="8" fill="#ffffff" stroke="#b9c0f0" stroke-width="1.25"/>
+                        <rect x="8" y="8" width="23" height="23" rx="6" fill="#e8eafb"/>
+                        <!-- 3D cube icon -->
+                        <polygon points="19.5,11 27,15 27,23 19.5,27 12,23 12,15" fill="none" stroke="#4852c2" stroke-width="1.3" stroke-linejoin="round"/>
+                        <polyline points="12,15 19.5,19 27,15" fill="none" stroke="#4852c2" stroke-width="1.2"/>
+                        <line x1="19.5" y1="19" x2="19.5" y2="27" stroke="#4852c2" stroke-width="1.2"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#282f73">Dense Mono SLAM</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#636ba8">MASt3R-SLAM dense point cloud</text>
+                    </g>
+                    <line x1="385" y1="105" x2="385" y2="117" stroke="#544ac0" stroke-width="1.6" marker-end="url(#fwArrIndigo)"/>
+
+                    <g transform="translate(268,118)">
+                        <rect width="234" height="39" rx="8" fill="#ffffff" stroke="#b9c0f0" stroke-width="1.25"/>
+                        <rect x="8" y="8" width="23" height="23" rx="6" fill="#e8eafb"/>
+                        <!-- Ruler/transform icon -->
+                        <path d="M12,23 L26,13 M15,24 L12,23 L13,20 M23,12 L26,13 L25,16" fill="none" stroke="#4852c2" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#282f73">Metric Scale Aligner</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#636ba8">Umeyama alignment w/ IMU trace</text>
+                    </g>
+                    <line x1="385" y1="157" x2="385" y2="169" stroke="#544ac0" stroke-width="1.6" marker-end="url(#fwArrIndigo)"/>
+
+                    <g transform="translate(268,170)">
+                        <rect width="234" height="39" rx="8" fill="#ffffff" stroke="#b9c0f0" stroke-width="1.25"/>
+                        <rect x="8" y="8" width="23" height="23" rx="6" fill="#e8eafb"/>
+                        <!-- Zigzag route icon -->
+                        <path d="M12,23 L16,15 L21,22 L26,14" fill="none" stroke="#4852c2" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="26" cy="14" r="2" fill="#e05a9e"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11.2" font-weight="700" fill="#282f73">Joint Path Planner</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#636ba8">Visual + AP + material frontier score</text>
+                    </g>
+
+                    <!-- Sweeping curved CLOSED-LOOP return arrow back to Guided Walkthrough -->
+                    <path d="M385,209 L385,216 Q385,226 373,226 L124,226 Q113,226 113,215 L113,198" fill="none" stroke="#5a4ac4" stroke-width="1.7" stroke-dasharray="5 3.5" marker-end="url(#fwArrIndigo)"/>
+                    <rect x="166" y="217" width="166" height="17" rx="8.5" fill="#e3e5fb" stroke="#a6abeb" stroke-width="0.9"/>
+                    <text x="249" y="229" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.4" font-weight="700" fill="#3a3f9c">↺  Planned Trajectory Segment</text>
+
+                    <!-- ============ BLENDED PURPLE BRIDGE ============ -->
+                    <line x1="270" y1="242" x2="270" y2="287" stroke="#7c3eb0" stroke-width="2.2" marker-end="url(#fwArrViolet)"/>
+                    <rect x="122" y="254" width="68" height="20" rx="10" fill="url(#fwBridgeGrad)"/>
+                    <text x="156" y="267.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.3" font-weight="700" fill="#fff">3D Geom.</text>
+                    <rect x="196" y="254" width="62" height="20" rx="10" fill="url(#fwBridgeGrad)"/>
+                    <text x="227" y="267.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.3" font-weight="700" fill="#fff">AP Loc.</text>
+                    <rect x="278" y="254" width="62" height="20" rx="10" fill="url(#fwBridgeGrad)"/>
+                    <text x="309" y="267.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.3" font-weight="700" fill="#fff">UE Traj.</text>
+                    <rect x="346" y="254" width="72" height="20" rx="10" fill="url(#fwBridgeGrad)"/>
+                    <text x="382" y="267.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.3" font-weight="700" fill="#fff">WiFi RSSI</text>
+
+                    <!-- ============ STAGE 2: RADIO TWINNING ============ -->
+                    <rect x="12" y="291" width="516" height="242" rx="14" fill="#fbf3fa" stroke="#a03c94" stroke-width="1.6" filter="url(#fwShadow)"/>
+                    <path d="M12,305 a14,14 0 0,1 14,-14 h488 a14,14 0 0,1 14,14 v22 h-516 z" fill="url(#fwHead2)"/>
+                    <text x="28" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">2)  Relightable &amp; AP-Differentiable Radio Twinning</text>
+
+                    <!-- Sub-block A: Explicit & Neural Formulation -->
+                    <rect x="30" y="340" width="480" height="74" rx="10" fill="#ffffff" stroke="#e4c2df" stroke-width="1.2"/>
+                    <text x="270" y="357" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#82296e">Explicit &amp; Neural Radio Twin Formulation</text>
+
+                    <!-- Geometry (Voxel SDF) -->
+                    <g transform="translate(46,365)">
+                        <rect width="132" height="40" rx="7" fill="#faf0f8" stroke="#dfbddb" stroke-width="1.1"/>
+                        <polygon points="22,12 31,16.5 31,25.5 22,30 13,25.5 13,16.5" fill="#ecd2eb" stroke="#8b3486" stroke-width="1.25" stroke-linejoin="round"/>
+                        <polyline points="13,16.5 22,21 31,16.5" fill="none" stroke="#8b3486" stroke-width="1.1"/>
+                        <line x1="22" y1="21" x2="22" y2="30" stroke="#8b3486" stroke-width="1.1"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#521d56">Geometry</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#845282">Voxel SDF</text>
+                    </g>
+                    <text x="191" y="390" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#9c3988">+</text>
+
+                    <!-- Material (Neural BSDF) brick-wall texture icon -->
+                    <g transform="translate(204,365)">
+                        <rect width="132" height="40" rx="7" fill="#faf0f8" stroke="#dfbddb" stroke-width="1.1"/>
+                        <g stroke="#faf0f8" stroke-width="1">
+                            <rect x="11" y="10" width="10.5" height="6.2" rx="1" fill="#b45994"/>
+                            <rect x="21.5" y="10" width="11.5" height="6.2" rx="1" fill="#cf76ad"/>
+                            <rect x="11" y="16.8" width="5.5" height="6.2" rx="1" fill="#d381b4"/>
+                            <rect x="16.5" y="16.8" width="10.5" height="6.2" rx="1" fill="#9e4383"/>
+                            <rect x="27" y="16.8" width="6" height="6.2" rx="1" fill="#c46ba4"/>
+                            <rect x="11" y="23.6" width="11.5" height="6.2" rx="1" fill="#b85b97"/>
+                            <rect x="22.5" y="23.6" width="10.5" height="6.2" rx="1" fill="#9a3f7e"/>
+                        </g>
+                        <rect x="11" y="10" width="22" height="19.8" rx="1.5" fill="none" stroke="#8b3486" stroke-width="1.1"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#521d56">Material</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#845282">Neural BSDF</text>
+                    </g>
+                    <text x="349" y="390" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#9c3988">+</text>
+
+                    <!-- AP Config (Tunable Router) -->
+                    <g transform="translate(362,365)">
+                        <rect width="132" height="40" rx="7" fill="#faf0f8" stroke="#dfbddb" stroke-width="1.1"/>
+                        <line x1="17" y1="20" x2="14" y2="12" stroke="#8b3486" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="27" y1="20" x2="30" y2="12" stroke="#8b3486" stroke-width="1.4" stroke-linecap="round"/>
+                        <rect x="13" y="20" width="18" height="8" rx="2" fill="#8b3486"/>
+                        <circle cx="18" cy="24" r="1.2" fill="#f7d090"/>
+                        <circle cx="22" cy="24" r="1.2" fill="#fff"/>
+                        <text x="41" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.8" font-weight="700" fill="#521d56">AP Config.</text>
+                        <text x="41" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#845282">Tunable Var.</text>
+                    </g>
+
+                    <!-- Connector down to Inverse Rendering -->
+                    <line x1="270" y1="414" x2="270" y2="429" stroke="#9c357c" stroke-width="1.7" marker-end="url(#fwArrPlum)"/>
+
+                    <!-- Sub-block B: Inverse Rendering with smooth curved forward & backprop arcs -->
+                    <rect x="30" y="431" width="480" height="88" rx="10" fill="#ffffff" stroke="#e4c2df" stroke-width="1.2"/>
+                    <text x="270" y="447" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#82296e">Learn from Real-World WiFi Measurements</text>
+
+                    <!-- Nodes -->
+                    <rect x="46" y="458" width="98" height="33" rx="7" fill="#f4e6f5" stroke="#cfa4d1" stroke-width="1.2"/>
+                    <text x="95" y="478" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#541d58">Radio Twin</text>
+
+                    <rect x="184" y="458" width="174" height="33" rx="7" fill="#f4e6f5" stroke="#cfa4d1" stroke-width="1.2"/>
+                    <text x="271" y="478" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.2" font-weight="700" fill="#541d58">Surface-Centric Rendering</text>
+
+                    <rect x="398" y="458" width="96" height="33" rx="7" fill="#f4e6f5" stroke="#cfa4d1" stroke-width="1.2"/>
+                    <text x="446" y="478" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#541d58">L1 Loss (dBm)</text>
+
+                    <!-- Forward solid arrows (top lane) -->
+                    <path d="M144,469 L181,469" fill="none" stroke="#5a4ac4" stroke-width="1.7" marker-end="url(#fwArrIndigo)"/>
+                    <path d="M358,469 L395,469" fill="none" stroke="#5a4ac4" stroke-width="1.7" marker-end="url(#fwArrIndigo)"/>
+
+                    <!-- Backprop curved dashed arc looping back underneath with clean pill label -->
+                    <path d="M446,491 Q446,505 432,505 L108,505 Q95,505 95,493" fill="none" stroke="#a6347a" stroke-width="1.6" stroke-dasharray="4.5 3" marker-end="url(#fwArrPlum)"/>
+                    <rect x="186" y="497" width="170" height="16" rx="8" fill="#faeaf6" stroke="#dfbcd9" stroke-width="0.9"/>
+                    <text x="271" y="508.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.6" font-weight="700" fill="#8f2d70">Gradient-Based Back Propagation</text>
+                </svg>
+                <figcaption>Two-stage radio-visual pipeline harmonized across visual (indigo) and radio (plum) domains.</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section class="block" id="method-visual">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Method · Stage 1</span>
+            <h2 class="section-title">Metric-Scale Dense Visual Twinning</h2>
+        </div>
+        <div class="prose">
+            <p>
+                During a guided walkthrough, WiScout alternates between dense monocular SLAM (MASt3R-SLAM), joint path planning, and metric-scale alignment in a closed loop so each newly explored segment integrates cleanly into a cumulative metric point cloud without maintaining one monolithic global map.
+            </p>
+            <p>
+                <strong>Joint visual-radio path planning.</strong> Over the evolving occupancy grid $\mathcal{M}$, WiScout extracts frontier clusters $c \in \mathcal{C}$ and computes collision-free A* paths $P_c$. Each candidate balances frontier size $|c|$ against three complementary terms: <em>visual observability</em> $U_{\mathrm{vis}}$ (minimum eigenvalue of the horizontal landmark-bearing matrix), <em>AP localization uncertainty</em> $U_{\mathrm{ap}}$ (remaining RSSI observation uncertainty across BSSIDs), and <em>material observability</em> $U_{\mathrm{mat}}$ (spatial and viewing-angle coverage gaps on walls). Alternating zigzag motions near the frontier supply lateral parallax for SLAM and multi-angle radio observations.
+            </p>
+            <p>
+                <strong>Metric-scale alignment.</strong> Because monocular SLAM segments remain scale-ambiguous, WiScout pairs each SLAM trajectory $\{\mathbf{p}_t\}$ with the instructed metric walkthrough trajectory $\{\mathbf{q}_t\}$ and recovers the similarity transform $(s^*, \mathbf{R}^*, \mathbf{t}^*)$ via the Umeyama algorithm before merging each segment into the cumulative visual twin.
+            </p>
+        </div>
+        <div class="eq-strip">
+            <div class="eq-card">
+                <span class="eq-label">Joint Frontier Objective</span>
+                <p>$$c_{\mathrm{best}} = \arg\max_{c \in \mathcal{C}}\; |c|\!\left(1 + w_{\mathrm{vis}}U_{\mathrm{vis}}(P_c) + w_{\mathrm{ap}}U_{\mathrm{ap}}(P_c) + w_{\mathrm{mat}}U_{\mathrm{mat}}(P_c)\right)$$</p>
+            </div>
+            <div class="eq-card">
+                <span class="eq-label">Umeyama Metric Alignment</span>
+                <p>$$(s^*, \mathbf{R}^*, \mathbf{t}^*) = \arg\min_{s, \mathbf{R}, \mathbf{t}} \sum_{t=1}^{T} \left\|\mathbf{q}_t - (s\mathbf{R}\mathbf{p}_t + \mathbf{t})\right\|_2^2$$</p>
+            </div>
+        </div>
+        <div class="fig-panel">
+            <div class="fig-grid fig-grid--2-wide">
+                <figure class="fig">
+                    <img src="{{ fig }}/2_2_frontier.webp" alt="Frontier-based exploration grid showing occupied, explored, and unexplored cells with waypoints and camera fields of view" loading="lazy">
+                    <figcaption>Frontier extraction and planned zigzag waypoints over the evolving occupancy grid.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/2_2_aligner.webp" alt="Comparison before and after Umeyama metric-scale alignment joining two SLAM segments into a consistent 3D reconstruction" loading="lazy">
+                    <figcaption>Metric-scale alignment registers consecutive SLAM segments into one coherent 3D twin.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block block--alt" id="method-radio">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Method · Stage 2</span>
+            <h2 class="section-title">Relightable &amp; AP-Differentiable Radio Twinning</h2>
+        </div>
+        <div class="split-row">
+            <div class="prose">
+                <p>
+                    Existing radiance-field and Gaussian-splatting radio twins entangle transmitter placements inside scene features, causing large errors when APs are moved. WiScout explicitly decouples geometry, surface scattering, and transmitter state:
+                </p>
+                <p>
+                    <strong>Explicit geometry + neural BSDF.</strong> The recovered visual point cloud is converted into a fixed voxel signed distance function (SDF) $\Phi_{\mathrm{sdf}}$ at 0.25 m resolution, yielding outward normals $\hat{\mathbf{n}}_{\mathrm{px}}$. Spatially varying RF scattering—capturing both specular reflection and indoor diffuse scattering—is modeled by a neural BSDF conditioned on 6-band positional encoding and Rusinkiewicz half-angle encoding. Each AP is parameterized explicitly as $\mathbf{a}^{(k)} = (\mathbf{x}_k^{\mathrm{ap}}, P_{\mathrm{tx}}^{(k)})$.
+                </p>
+                <p>
+                    <strong>Surface-centric volumetric rendering.</strong> Along rays uniformly sampled from each AP, WiScout computes differentiable soft line-of-sight visibility $\mathbb{I}_{\mathrm{vis}}$ and first-crossing surface hits $\mathbf{p}_{\mathrm{x}}^{(\ell)}$, combining the direct path and $L$ single-bounce paths in the amplitude domain and optimizing the BSDF and AP powers via an L1 loss directly in dBm.
+                </p>
+            </div>
+            <div class="split-media-stack">
+                <div class="fig-panel">
+                    <figure class="fig">
+                        <img src="{{ fig }}/2_2_rendering.webp" alt="Diagram of surface-centric volumetric rendering showing AP ray sampling, soft visibility check across walls, and neural BSDF queries" loading="lazy">
+                        <figcaption>Surface-centric volumetric rendering combines AP ray sampling, differentiable visibility checks, and neural BSDF scattering queries.</figcaption>
+                    </figure>
+                </div>
+                <div class="eq-card">
+                    <span class="eq-label">Surface-Centric Received Power Formulation</span>
+                    <p>$$P_{\mathrm{rx}} = P_{\mathrm{tx}}\!\left(\mathbb{I}_{\mathrm{vis}}^{\mathrm{ap}\to\mathrm{ue}} L_{\mathrm{fs}}^{\mathrm{ap}\to\mathrm{ue}} + \sum_{\ell=1}^{L} \mathbb{I}_{\mathrm{hit}}^{(\ell)}\mathbb{I}_{\mathrm{vis}}^{\mathrm{ap}\to\mathrm{px},(\ell)}\mathbb{I}_{\mathrm{vis}}^{\mathrm{px}\to\mathrm{ue},(\ell)} L_{\mathrm{fs}}^{(\ell)} f_s^{(\ell)}\right)^2$$</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block" id="method-planning">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Method · Stage 3</span>
+            <h2 class="section-title">Gradient-Based WiFi Deployment Planning</h2>
+        </div>
+        <div class="prose">
+            <p>
+                Once fitted, the radio twin predicts RSSI at arbitrary AP placements without retraining and exposes analytical gradients with respect to AP positions, channels, and transmit powers. To handle discrete WiFi channel center frequencies and integer transmit-power levels inside Adam optimization, WiScout relaxes both variables with a temperature-controlled differentiable staircase $\tilde f_j(z_j, \tau)$ and projects final choices back to supported configurations.
+            </p>
+        </div>
+        <div class="eq-strip">
+            <div class="eq-card">
+                <span class="eq-label">Coverage Gain &amp; Interference Penalty</span>
+                <p>$$\mathcal{S}_{\mathrm{plan}} = \mathcal{G}_{\mathrm{cov}} - \lambda_{\mathrm{int}}\mathcal{P}_{\mathrm{int}}, \qquad \mathcal{G}_{\mathrm{cov}} = \frac{1}{|\mathcal{U}|}\sum_{u\in\mathcal{U}} \operatorname{sigmoid}(r_u - \mathrm{thr}_{\mathrm{cov}})$$</p>
+            </div>
+            <div class="eq-card">
+                <span class="eq-label">Spectral Overlap Penalty</span>
+                <p>$$\rho_{j,k} = \int_{-\infty}^{+\infty} S_j(f-\tilde f_j)\,S_k(f-\tilde f_k)\,df$$</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block block--alt" id="results-visual">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Evaluation · Visual Twinning</span>
+            <h2 class="section-title">Real-World Scenes &amp; Metric Reconstruction</h2>
+        </div>
+        <div class="prose">
+            <p>
+                We evaluate WiScout through software-in-the-loop execution across three indoor scenes of increasing scale using a base-model Samsung Galaxy S21 sensing profile (monocular RGB, IMU, commodity 5 GHz WiFi), ASUS RT-AC86U APs, and iPhone 17 Pro Max LiDAR reference scans: <strong>Doorway</strong> (10 m × 20 m, 1 AP), <strong>Corridor</strong> (20 m × 48 m, 2 APs), and <strong>Lobby</strong> (30 m × 50 m, 3 APs).
+            </p>
+        </div>
+        <div class="fig-panel">
+            <div class="fig-grid fig-grid--visual-pair">
+                <figure class="fig">
+                    <img src="{{ fig }}/4_1_testbed.webp" alt="Handheld walkthrough setup and reconstructed top-down maps of Doorway (10x20m), Corridor (20x48m), and Lobby (30x50m) with AP markers" loading="lazy">
+                    <figcaption>Handheld walkthrough setup and the three real-world indoor scenes with initial AP placements.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_tracking_trajectories.webp" alt="Planned ground-truth vs WiScout recovered aligned zigzag trajectories across Doorway, Corridor, and Lobby" loading="lazy">
+                    <figcaption>Planned walkthrough paths vs. WiScout's recovered metric-aligned trajectories.</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <div class="table-title">
+                <span>Table 1 · Visual Twinning Performance across Scenes</span>
+                <span class="table-note">Lower is better (↓) · Ground-truth geometry via LiDAR</span>
+            </div>
+            <table class="eval-table">
+                <thead>
+                    <tr>
+                        <th>Scene</th>
+                        <th>Scale</th>
+                        <th>APs</th>
+                        <th>ATE (m) ↓</th>
+                        <th>Accuracy (m) ↓</th>
+                        <th>Completion (m) ↓</th>
+                        <th>Chamfer (m) ↓</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Doorway</td><td>10 m × 20 m</td><td>1</td><td>0.130</td><td>0.208</td><td>0.124</td><td>0.166</td></tr>
+                    <tr><td>Corridor</td><td>20 m × 48 m</td><td>2</td><td>0.260</td><td>0.226</td><td>0.121</td><td>0.174</td></tr>
+                    <tr><td>Lobby</td><td>30 m × 50 m</td><td>3</td><td>0.176</td><td>0.371</td><td>0.366</td><td>0.368</td></tr>
+                    <tr class="row-mean"><td>Mean</td><td>—</td><td>—</td><td>0.189</td><td>0.268</td><td>0.204</td><td>0.236</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="subhead">Exploration Efficiency &amp; Alignment Robustness</h3>
+        <div class="fig-panel">
+            <div class="fig-grid fig-grid--visual-5">
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_exploration_vs_segment_doorway.webp" alt="Exploration ratio vs travel distance in Doorway" loading="lazy">
+                    <figcaption>Exploration (Doorway, Small).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_exploration_vs_segment_ring.webp" alt="Exploration ratio vs travel distance in Corridor" loading="lazy">
+                    <figcaption>Exploration (Corridor, Mid).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_exploration_vs_segment_lobby.webp" alt="Exploration ratio vs travel distance in Lobby" loading="lazy">
+                    <figcaption>Exploration (Lobby, Large).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_ate_with_without_aligner.webp" alt="Absolute trajectory error with and without metric-scale aligner" loading="lazy">
+                    <figcaption>ATE w/ &amp; w/o Umeyama aligner (&gt;10 m vs. &lt;0.3 m).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_2_ate_vs_imu_perturbation.webp" alt="Absolute trajectory error under increasing IMU drift perturbation" loading="lazy">
+                    <figcaption>ATE under increasing IMU drift perturbation.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block" id="results-radio">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Evaluation · Radio Twinning</span>
+            <h2 class="section-title">RSSI Prediction &amp; Unseen-AP Relightability</h2>
+        </div>
+        <div class="prose">
+            <p>
+                We compare WiScout against RFDT, Sionna (both supplied with <em>ground-truth</em> LiDAR geometry and GPT-4o material estimates), NeRF², and GSRF. While NeRF² and GSRF fit seen deployments tightly, their errors climb to <strong>20.6–39.9 dB</strong> on unseen AP placements because their representations entangle transmitter locations. WiScout achieves the lowest unseen-AP error in every scene with only smartphone-reconstructed geometry.
+            </p>
+        </div>
+
+        <div class="table-wrap">
+            <div class="table-title">
+                <span>Table 2 · Mean Absolute Error (MAE) of RSSI Prediction (dB ↓)</span>
+                <span class="table-note">Shaded columns evaluate relighting under unseen AP placements · Best unseen-AP bolded</span>
+            </div>
+            <table class="eval-table eval-table--dense">
+                <thead>
+                    <tr>
+                        <th rowspan="2" class="group-end">Scene</th>
+                        <th colspan="3" class="group-end"><span class="ours-tag">WiScout (Ours)</span></th>
+                        <th colspan="3" class="group-end">RFDT</th>
+                        <th colspan="3" class="group-end">Sionna</th>
+                        <th colspan="3" class="group-end">NeRF²</th>
+                        <th colspan="3">GSRF</th>
+                    </tr>
+                    <tr>
+                        <th>Seen<br>UE</th><th>Unseen<br>UE</th><th class="col-unseen-ap group-end">Unseen<br>AP</th>
+                        <th>Seen<br>UE</th><th>Unseen<br>UE</th><th class="col-unseen-ap group-end">Unseen<br>AP</th>
+                        <th>Seen<br>UE</th><th>Unseen<br>UE</th><th class="col-unseen-ap group-end">Unseen<br>AP</th>
+                        <th>Seen<br>UE</th><th>Unseen<br>UE</th><th class="col-unseen-ap group-end">Unseen<br>AP</th>
+                        <th>Seen<br>UE</th><th>Unseen<br>UE</th><th class="col-unseen-ap">Unseen<br>AP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="group-end">Doorway</td>
+                        <td>1.06</td><td>2.62</td><td class="col-unseen-ap best-cell group-end">2.45</td>
+                        <td>2.33</td><td>4.92</td><td class="col-unseen-ap group-end">6.29</td>
+                        <td>3.18</td><td>14.01</td><td class="col-unseen-ap group-end">7.10</td>
+                        <td>0.24</td><td>3.22</td><td class="col-unseen-ap group-end">7.76</td>
+                        <td>0.43</td><td>5.61</td><td class="col-unseen-ap">9.32</td>
+                    </tr>
+                    <tr>
+                        <td class="group-end">Corridor</td>
+                        <td>1.88</td><td>3.53</td><td class="col-unseen-ap best-cell group-end">5.93</td>
+                        <td>6.93</td><td>6.78</td><td class="col-unseen-ap group-end">8.37</td>
+                        <td>9.85</td><td>9.80</td><td class="col-unseen-ap group-end">10.78</td>
+                        <td>0.33</td><td>1.45</td><td class="col-unseen-ap group-end">39.90</td>
+                        <td>0.85</td><td>1.47</td><td class="col-unseen-ap">29.01</td>
+                    </tr>
+                    <tr>
+                        <td class="group-end">Lobby</td>
+                        <td>5.44</td><td>7.23</td><td class="col-unseen-ap best-cell group-end">3.99</td>
+                        <td>6.88</td><td>8.23</td><td class="col-unseen-ap group-end">5.48</td>
+                        <td>15.46</td><td>14.63</td><td class="col-unseen-ap group-end">6.57</td>
+                        <td>0.41</td><td>1.80</td><td class="col-unseen-ap group-end">20.58</td>
+                        <td>1.07</td><td>1.80</td><td class="col-unseen-ap">21.74</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="fig-panel">
+            <div class="fig-grid fig-grid--radio">
+                <figure class="fig">
+                    <img src="{{ fig }}/6_3_rssi_error_boxplot_doorway.webp" alt="RSSI prediction error boxplot across WiScout, RFDT, Sionna, NeRF2, and GSRF in Doorway" loading="lazy">
+                    <figcaption>Doorway RSSI error distributions for Seen UE, Unseen UE, and Unseen AP.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_3_rssi_heatmap_doorway.webp" alt="Seen-AP RSSI heatmap comparison in Doorway" loading="lazy">
+                    <figcaption>Predicted RSSI map under the <em>seen</em> AP placement (Doorway).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_3_relight_heatmap_doorway.webp" alt="Unseen-AP relight RSSI heatmap comparison in Doorway" loading="lazy">
+                    <figcaption>Relighted RSSI map under an <em>unseen</em> AP placement without retraining (Doorway).</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block block--tint" id="results-planning">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Evaluation · Deployment Planning</span>
+            <h2 class="section-title">Fast End-to-End Deployment Planning</h2>
+        </div>
+        <div class="prose">
+            <p>
+                Compared with gradient-free simulated annealing (<strong>AutoMS</strong>) and PPO-based search (<strong>AutoBS</strong>), WiScout exploits direct deployment gradients through the radio twin to reach near-optimal scores far faster. In Doorway, the complete on-site workflow finishes in <strong>12 min</strong> (5 min visual twinning, 3 min radio twinning, 4 min planning), versus 32 min (AutoBS) and 76 min (AutoMS) for planning alone.
+            </p>
+        </div>
+
+        <div class="fig-panel">
+            <div class="fig-grid fig-grid--deploy">
+                <figure class="fig">
+                    <div class="fig-grid--deploy-pair">
+                        <img src="{{ fig }}/6_4_soft_coverage_time_doorway.webp" alt="Deployment score over wall time in Doorway" loading="lazy">
+                        <img src="{{ fig }}/6_4_optimization_process_doorway.webp" alt="WiScout gradient trajectory on the Doorway loss landscape" loading="lazy">
+                    </div>
+                    <figcaption>Doorway (Small): score vs. wall time &amp; AP gradient trajectory.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_4_soft_coverage_time_ring.webp" alt="Deployment score over wall time in Corridor" loading="lazy">
+                    <figcaption>Corridor (Mid): rapid convergence with 2 APs.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_4_soft_coverage_time_lobby.webp" alt="Deployment score over wall time in Lobby" loading="lazy">
+                    <figcaption>Lobby (Large): scales cleanly to 3 APs.</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="{{ fig }}/6_4_component_time_doorway.webp" alt="End-to-end component runtime comparison in Doorway" loading="lazy">
+                    <figcaption>End-to-end runtime breakdown (Doorway).</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block block--alt" id="citation">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="section-kicker">Citation</span>
+            <h2 class="section-title">BibTeX</h2>
+        </div>
+        <div class="cite-panel">
+            <div class="cite-head">
+                <span>wiscout · ieee infocom '27</span>
+                <button type="button" class="copy-btn" id="wiscout-copy-bibtex">Copy</button>
+            </div>
+            <pre id="wiscout-bibtex"><code>@inproceedings{jia2027wiscout,
+  title={WiScout: A Radio-Visual Digital Twin for On-Site WiFi Deployment Planning},
+  author={Jia, Haifeng and Ding, Xingyuan and Wang, Ruxin and Qu, Minyang and Pi, Yibo and Chen, Cailian},
+  booktitle={IEEE International Conference on Computer Communications (INFOCOM)},
+  year={2027},
+  address={Honolulu, Hawaii, USA},
+  note={arXiv:2612.28046}
+}</code></pre>
+        </div>
+    </div>
+</section>
+
+<footer class="page-end">
+    <a href="{{ '/' | relative_url }}">← Back to homepage</a>
+</footer>
