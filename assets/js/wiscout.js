@@ -72,7 +72,7 @@
   function loop(now) {
     rafId = null;
     if (!visible || document.hidden) return;
-    if (now - lastTime >= 33) {
+    if (now - lastTime >= 15) {
       var effective = reduceMotion ? performance.now() + 4500 : now;
       for (var i = 0; i < jobs.length; i++) jobs[i](effective);
       lastTime = now;
@@ -473,6 +473,7 @@
     var bbG2 = document.getElementById('ws-bb-glow2');
     var bbTrail1 = document.getElementById('ws-bb-trail1');
     var bbTrail2 = document.getElementById('ws-bb-trail2');
+    var bbRejects = document.getElementById('ws-bb-rejects');
     var bbDot = document.getElementById('ws-cv-bb-dot');
 
     var plAp1 = document.getElementById('ws-pl-ap1');
@@ -490,57 +491,29 @@
     var wsCh = document.getElementById('ws-ws-ch');
     if (!bbAp1 || !plAp1) return;
 
-    // 25 states: Iter 0 through Iter 24 inside each 166x138 floorplan
-    // WiScout locks at 0.99 by Iter 5; Black-Box Search takes 24 synchronized hops to ~0.86!
-    var N = 24;
+    // Matched 60-iter SA (seed=12) & Adam (lr=0.45) exported from 2-wiscout-test/export_card03_eq.py
+    // (Equal-width bimodal_score sigma_A=sigma_B=2.2, exact same INIT & 60-iter budget;
+    //  SA: 22/60 accepted -> global_A 0.970 (>=0.90 @ Iter 37); Adam -> global_A 0.975 (>=0.90 @ Iter 9))
+    var N = 60;
 
-    // Black-Box Search: 24 exploratory hops (wide -> medium -> local), settling suboptimal at ~0.86
-    var bbPath1 = [
-      [24, 34], [138, 22], [30, 118], [148, 92], [44, 28], [126, 110],
-      [26, 78], [142, 46], [62, 114], [116, 26], [36, 56], [128, 86],
-      [50, 96], [108, 42], [42, 44], [96, 82], [48, 72], [86, 48],
-      [54, 68], [76, 52], [58, 65], [70, 56], [61, 62], [65, 59], [63, 61]
-    ];
-    var bbPath2 = [
-      [58, 38], [144, 24], [32, 108], [150, 74], [92, 120], [148, 42],
-      [40, 74], [134, 114], [78, 30], [146, 86], [56, 112], [124, 48],
-      [82, 106], [142, 68], [94, 62], [132, 112], [102, 86], [138, 106],
-      [108, 94], [130, 108], [114, 92], [124, 102], [117, 94], [121, 98], [119, 96]
-    ];
-    var bbScores = [
-      0.34, 0.43, 0.38, 0.51, 0.45, 0.55,
-      0.49, 0.60, 0.54, 0.63, 0.59, 0.66,
-      0.64, 0.70, 0.68, 0.73, 0.72, 0.76,
-      0.78, 0.80, 0.82, 0.84, 0.85, 0.86, 0.86
-    ];
+    var bbPath1 = [[24.9, 34.5], [24.6, 6.0], [91.1, 57.5], [86.9, 16.9], [92.4, 52.0], [92.4, 52.0], [75.6, 56.0], [66.5, 80.3], [66.5, 80.3], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [59.3, 74.5], [33.8, 54.0], [33.8, 54.0], [33.8, 54.0], [23.6, 58.9], [23.6, 58.9], [23.6, 58.9], [23.6, 58.9], [23.6, 58.9], [23.6, 58.9], [23.6, 58.9], [26.2, 63.1], [26.2, 63.1], [26.2, 63.1], [33.5, 59.3], [33.5, 59.3], [34.3, 56.7], [32.1, 54.0], [38.2, 45.7], [38.2, 45.7], [38.2, 45.7], [38.2, 45.7], [37.6, 40.2], [37.6, 40.2], [37.6, 40.2], [39.8, 42.1], [36.1, 43.6], [36.1, 43.6], [36.1, 43.6], [36.0, 47.5], [36.0, 47.5], [39.3, 43.5], [38.8, 44.8], [39.3, 46.9], [39.3, 46.9], [38.7, 49.9], [38.7, 49.9], [38.7, 49.9], [38.7, 49.9], [38.7, 49.9], [38.7, 49.9], [38.7, 49.9]];
+    var bbPath2 = [[58.1, 38.0], [90.1, 6.0], [64.4, 62.4], [63.5, 42.3], [129.5, 8.0], [129.5, 8.0], [109.1, 28.8], [133.7, 82.0], [133.7, 82.0], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [118.2, 79.1], [110.8, 83.2], [110.8, 83.2], [110.8, 83.2], [108.7, 82.5], [108.7, 82.5], [108.7, 82.5], [108.7, 82.5], [108.7, 82.5], [108.7, 82.5], [108.7, 82.5], [111.8, 78.4], [111.8, 78.4], [111.8, 78.4], [101.7, 80.3], [101.7, 80.3], [104.2, 92.3], [111.4, 87.0], [117.4, 93.1], [117.4, 93.1], [117.4, 93.1], [117.4, 93.1], [123.8, 94.5], [123.8, 94.5], [123.8, 94.5], [126.4, 91.3], [126.9, 90.7], [126.9, 90.7], [126.9, 90.7], [125.7, 93.2], [125.7, 93.2], [127.9, 94.2], [130.7, 103.0], [124.5, 103.9], [124.5, 103.9], [126.6, 98.4], [126.6, 98.4], [126.6, 98.4], [126.6, 98.4], [126.6, 98.4], [126.6, 98.4], [126.6, 98.4]];
+    var bbProp1 = [[24.6, 6.0], [91.1, 57.5], [86.9, 16.9], [92.4, 52.0], [126.0, 54.1], [75.6, 56.0], [66.5, 80.3], [91.6, 100.1], [59.3, 74.5], [109.6, 62.8], [74.9, 57.7], [73.1, 84.4], [88.7, 34.3], [110.4, 70.1], [25.8, 94.3], [20.6, 81.2], [83.3, 69.8], [63.7, 61.7], [73.7, 106.7], [33.8, 54.0], [38.2, 41.5], [22.1, 58.3], [23.6, 58.9], [23.2, 62.6], [30.3, 80.5], [22.8, 72.5], [6.0, 53.4], [17.6, 60.2], [22.1, 65.7], [26.2, 63.1], [32.3, 84.5], [15.4, 59.9], [33.5, 59.3], [23.9, 58.8], [34.3, 56.7], [32.1, 54.0], [38.2, 45.7], [38.6, 50.8], [30.8, 61.0], [40.7, 47.5], [37.6, 40.2], [39.2, 38.7], [34.3, 49.6], [39.8, 42.1], [36.1, 43.6], [34.6, 40.6], [37.8, 43.3], [36.0, 47.5], [42.4, 46.2], [39.3, 43.5], [38.8, 44.8], [39.3, 46.9], [36.9, 44.1], [38.7, 49.9], [39.7, 43.6], [39.3, 53.8], [39.9, 54.9], [36.6, 51.9], [36.4, 42.9], [39.0, 46.5]];
+    var bbProp2 = [[90.1, 6.0], [64.4, 62.4], [63.5, 42.3], [129.5, 8.0], [151.2, 6.0], [109.1, 28.8], [133.7, 82.0], [117.1, 124.8], [118.2, 79.1], [102.4, 51.8], [107.9, 131.9], [129.2, 53.7], [143.9, 50.3], [118.3, 64.9], [126.3, 68.5], [114.4, 80.2], [130.2, 101.4], [131.7, 67.7], [105.2, 70.8], [110.8, 83.2], [87.8, 66.7], [77.5, 93.5], [108.7, 82.5], [116.1, 52.7], [126.4, 73.5], [119.8, 72.7], [106.7, 50.2], [89.8, 93.0], [95.0, 76.0], [111.8, 78.4], [99.2, 81.5], [121.6, 74.1], [101.7, 80.3], [98.4, 88.1], [104.2, 92.3], [111.4, 87.0], [117.4, 93.1], [100.9, 105.2], [113.6, 82.8], [116.9, 84.9], [123.8, 94.5], [120.0, 87.7], [117.0, 85.9], [126.4, 91.3], [126.9, 90.7], [133.0, 88.1], [128.9, 82.2], [125.7, 93.2], [123.4, 85.2], [127.9, 94.2], [130.7, 103.0], [124.5, 103.9], [129.0, 103.6], [126.6, 98.4], [131.1, 96.2], [129.8, 97.7], [128.7, 95.4], [127.1, 100.8], [125.4, 100.6], [129.0, 96.2]];
+    var bbAccepted = [true, true, true, true, false, true, true, false, true, false, false, false, false, false, false, false, false, false, false, true, false, false, true, false, false, false, false, false, false, true, false, false, true, false, true, true, true, false, false, false, true, false, false, true, true, false, false, true, false, true, true, true, false, true, false, false, false, false, false, false];
+    var bbCurScores = [0.424, 0.446, 0.503, 0.451, 0.512, 0.512, 0.558, 0.735, 0.735, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.879, 0.879, 0.879, 0.817, 0.817, 0.817, 0.817, 0.817, 0.817, 0.817, 0.813, 0.813, 0.813, 0.805, 0.805, 0.868, 0.891, 0.951, 0.951, 0.951, 0.951, 0.954, 0.954, 0.954, 0.956, 0.949, 0.949, 0.949, 0.958, 0.958, 0.963, 0.962, 0.968, 0.968, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97];
+    var bbScores = [0.424, 0.446, 0.503, 0.503, 0.512, 0.512, 0.558, 0.735, 0.735, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.777, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.879, 0.891, 0.951, 0.951, 0.951, 0.951, 0.954, 0.954, 0.954, 0.956, 0.956, 0.956, 0.956, 0.958, 0.958, 0.963, 0.963, 0.968, 0.968, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97];
 
-    // WiScout (Ours): short, directed gradient steps with slight zigzag — locked at 0.99 by Iter 5!
-    var wsPath1 = [
-      [24, 34], [35, 42], [31, 49], [44, 52], [50, 58], [56, 56],
-      [56, 56], [56, 56], [56, 56], [56, 56], [56, 56], [56, 56], [56, 56],
-      [56, 56], [56, 56], [56, 56], [56, 56], [56, 56], [56, 56], [56, 56],
-      [56, 56], [56, 56], [56, 56], [56, 56], [56, 56]
-    ];
-    var wsPath2 = [
-      [58, 38], [78, 49], [72, 62], [96, 74], [110, 90], [128, 102],
-      [128, 102], [128, 102], [128, 102], [128, 102], [128, 102], [128, 102], [128, 102],
-      [128, 102], [128, 102], [128, 102], [128, 102], [128, 102], [128, 102], [128, 102],
-      [128, 102], [128, 102], [128, 102], [128, 102], [128, 102]
-    ];
-    var wsScores = [
-      0.34, 0.58, 0.72, 0.87, 0.95, 0.99,
-      0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
-      0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99,
-      0.99, 0.99, 0.99, 0.99, 0.99
-    ];
+    var wsPath1 = [[24.9, 34.5], [17.4, 26.7], [12.0, 31.4], [9.0, 37.4], [8.6, 44.0], [10.6, 50.8], [14.3, 54.4], [19.1, 53.5], [24.6, 50.4], [30.7, 46.6], [36.9, 44.4], [43.1, 44.7], [48.7, 46.6], [53.3, 49.0], [56.6, 51.0], [58.7, 51.6], [59.4, 51.0], [58.9, 49.4], [57.5, 47.5], [55.3, 46.0], [52.5, 45.4], [49.4, 45.9], [46.1, 47.2], [42.9, 48.6], [40.0, 49.8], [37.6, 50.1], [35.9, 49.6], [34.9, 48.6], [34.7, 47.6], [35.2, 46.9], [36.3, 46.8], [37.8, 47.3], [39.7, 48.2], [41.7, 49.1], [43.6, 49.5], [45.4, 49.3], [46.9, 48.7], [48.0, 47.9], [48.5, 47.3], [48.6, 47.2], [48.3, 47.5], [47.6, 48.1], [46.6, 48.6], [45.4, 48.9], [44.1, 48.8], [42.9, 48.4], [41.9, 48.0], [41.1, 47.6], [40.6, 47.6], [40.4, 47.9], [40.5, 48.3], [40.9, 48.6], [41.5, 48.7], [42.3, 48.5], [43.1, 48.2], [43.8, 47.9], [44.5, 47.8], [45.0, 47.9], [45.3, 48.2], [45.4, 48.4], [45.3, 48.5]];
+    var wsPath2 = [[58.1, 38.0], [65.6, 45.7], [72.4, 53.5], [79.1, 61.3], [85.8, 69.1], [92.6, 76.9], [99.5, 84.8], [106.6, 92.7], [113.8, 100.4], [120.9, 107.0], [127.6, 111.0], [133.4, 112.2], [137.8, 111.4], [140.5, 109.2], [141.6, 106.2], [141.4, 102.8], [140.1, 99.4], [138.0, 96.3], [135.3, 93.9], [132.2, 92.4], [129.0, 91.9], [125.9, 92.3], [123.0, 93.6], [120.6, 95.4], [118.9, 97.6], [117.8, 99.8], [117.5, 101.8], [117.8, 103.3], [118.6, 104.2], [119.9, 104.4], [121.5, 104.0], [123.3, 103.0], [125.1, 101.6], [126.7, 100.1], [128.1, 98.6], [129.2, 97.4], [129.9, 96.6], [130.1, 96.2], [129.9, 96.3], [129.4, 96.9], [128.6, 97.7], [127.6, 98.8], [126.5, 99.8], [125.4, 100.7], [124.5, 101.4], [123.8, 101.7], [123.3, 101.7], [123.0, 101.3], [123.1, 100.7], [123.3, 100.0], [123.8, 99.2], [124.4, 98.6], [125.1, 98.1], [125.7, 97.9], [126.3, 98.0], [126.8, 98.3], [127.1, 98.8], [127.2, 99.3], [127.1, 99.8], [126.9, 100.3], [126.6, 100.5]];
+    var wsScores = [0.424, 0.494, 0.528, 0.562, 0.607, 0.665, 0.737, 0.819, 0.891, 0.932, 0.941, 0.941, 0.941, 0.941, 0.941, 0.941, 0.941, 0.941, 0.941, 0.941, 0.948, 0.959, 0.966, 0.967, 0.967, 0.967, 0.967, 0.967, 0.967, 0.967, 0.967, 0.967, 0.972, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.974, 0.975, 0.975, 0.975, 0.975, 0.975, 0.975, 0.975];
 
-    // Discrete snap-hop synchronized to exact integer iterations
+    // Uniform per-iteration linear glide synchronized to exact 60-iter clock
     function sampleIterPoint(arr, iterFloat) {
       var idx = Math.floor(clamp(iterFloat, 0, N));
       if (idx >= N) return arr[N];
       var frac = iterFloat - idx;
-      var snap = frac < 0.7 ? 0 : smoothstep((frac - 0.7) / 0.3);
-      return [lerp(arr[idx][0], arr[idx + 1][0], snap), lerp(arr[idx][1], arr[idx + 1][1], snap)];
+      return [lerp(arr[idx][0], arr[idx + 1][0], frac), lerp(arr[idx][1], arr[idx + 1][1], frac)];
     }
 
     function buildIterTrail(arr, ox, oy, iterFloat, curPt) {
@@ -558,25 +531,58 @@
     function mapX(it) { return cx0 + (it / N) * (cx1 - cx0); }
     function mapY(s) { return cyBot - ((s - 0.25) / 0.8) * (cyBot - cyTop); }
 
+    // Pre-render rejected Metropolis probe rays (dotted lines shooting from incumbent)
+    var rejectEls = [];
+    if (bbRejects) {
+      var NS_R = 'http://www.w3.org/2000/svg';
+      for (var rk = 0; rk < N; rk++) {
+        if (bbAccepted[rk]) continue;
+        var l1 = document.createElementNS(NS_R, 'line');
+        l1.setAttribute('x1', (28 + bbPath1[rk][0]).toFixed(1));
+        l1.setAttribute('y1', (68 + bbPath1[rk][1]).toFixed(1));
+        l1.setAttribute('x2', (28 + bbProp1[rk][0]).toFixed(1));
+        l1.setAttribute('y2', (68 + bbProp1[rk][1]).toFixed(1));
+        l1.setAttribute('stroke', '#f29c9c');
+        l1.setAttribute('stroke-width', '0.95');
+        l1.setAttribute('stroke-dasharray', '1.8 2.2');
+        l1.setAttribute('opacity', '0');
+        var l2 = document.createElementNS(NS_R, 'line');
+        l2.setAttribute('x1', (28 + bbPath2[rk][0]).toFixed(1));
+        l2.setAttribute('y1', (68 + bbPath2[rk][1]).toFixed(1));
+        l2.setAttribute('x2', (28 + bbProp2[rk][0]).toFixed(1));
+        l2.setAttribute('y2', (68 + bbProp2[rk][1]).toFixed(1));
+        l2.setAttribute('stroke', '#9ec9e6');
+        l2.setAttribute('stroke-width', '0.95');
+        l2.setAttribute('stroke-dasharray', '1.8 2.2');
+        l2.setAttribute('opacity', '0');
+        bbRejects.appendChild(l1);
+        bbRejects.appendChild(l2);
+        rejectEls.push({ iter: rk + 1, l1: l1, l2: l2 });
+      }
+    }
+
     // Pre-render exact piecewise-linear iteration curves once
     var wsCurveEl = document.getElementById('ws-cv-ws-line');
     var bbCurveEl = document.getElementById('ws-cv-bb-line');
+    var bbCurEl = document.getElementById('ws-cv-bb-cur');
     if (wsCurveEl && bbCurveEl) {
-      var dWs = '', dBb = '';
+      var dWs = '', dBb = '', dBbCur = '';
       for (var k = 0; k <= N; k++) {
         dWs += (k === 0 ? 'M' : ' L') + mapX(k).toFixed(1) + ',' + mapY(wsScores[k]).toFixed(1);
         dBb += (k === 0 ? 'M' : ' L') + mapX(k).toFixed(1) + ',' + mapY(bbScores[k]).toFixed(1);
+        dBbCur += (k === 0 ? 'M' : ' L') + mapX(k).toFixed(1) + ',' + mapY(bbCurScores[k]).toFixed(1);
       }
       wsCurveEl.setAttribute('d', dWs);
       bbCurveEl.setAttribute('d', dBb);
+      if (bbCurEl) bbCurEl.setAttribute('d', dBbCur);
     }
 
     var t0 = performance.now();
     schedule(function (now) {
       var t = ((now - t0) / 1000) * motionRate;
-      var cycle = (t % 10.5) / 10.5;
-      var iterF = reduceMotion ? 6.0 : (cycle < 0.84 ? (cycle / 0.84) * N : N);
-      var iterInt = Math.min(N, Math.floor(iterF + 0.3));
+      var tCycle = t % 12.0;
+      var iterF = reduceMotion ? 40.0 : (tCycle < 10.0 ? (tCycle / 10.0) * N : N);
+      var iterInt = Math.min(N, Math.floor(iterF));
 
       // Lockstep sample BOTH methods on the exact same iteration tick
       var b1 = sampleIterPoint(bbPath1, iterF);
@@ -600,38 +606,48 @@
       plAp2.setAttribute('transform', 'translate(' + wx2.toFixed(1) + ',' + wy2.toFixed(1) + ')');
       plG1.setAttribute('cx', wx1.toFixed(1)); plG1.setAttribute('cy', wy1.toFixed(1));
       plG2.setAttribute('cx', wx2.toFixed(1)); plG2.setAttribute('cy', wy2.toFixed(1));
-      var wsRatio = clamp(iterF / 5, 0, 1);
-      plG1.setAttribute('r', lerp(36, 56, wsRatio).toFixed(1));
-      plG2.setAttribute('r', lerp(36, 56, wsRatio).toFixed(1));
+      var wsRatio = clamp(iterF / 12, 0, 1);
+      plG1.setAttribute('r', lerp(36, 52, wsRatio).toFixed(1));
+      plG2.setAttribute('r', lerp(36, 52, wsRatio).toFixed(1));
 
       if (bbTrail1 && bbTrail2) {
         bbTrail1.setAttribute('d', buildIterTrail(bbPath1, 28, 68, iterF, [bx1, by1]));
         bbTrail2.setAttribute('d', buildIterTrail(bbPath2, 28, 68, iterF, [bx2, by2]));
       }
+      for (var ri = 0; ri < rejectEls.length; ri++) {
+        var rItem = rejectEls[ri];
+        var visR = iterInt >= rItem.iter ? '0.9' : '0';
+        rItem.l1.setAttribute('opacity', visR);
+        rItem.l2.setAttribute('opacity', visR);
+      }
       if (wsTrail1 && wsTrail2) {
-        wsTrail1.setAttribute('d', buildIterTrail(wsPath1, 226, 68, Math.min(iterF, 5), [wx1, wy1]));
-        wsTrail2.setAttribute('d', buildIterTrail(wsPath2, 226, 68, Math.min(iterF, 5), [wx2, wy2]));
+        wsTrail1.setAttribute('d', buildIterTrail(wsPath1, 226, 68, iterF, [wx1, wy1]));
+        wsTrail2.setAttribute('d', buildIterTrail(wsPath2, 226, 68, iterF, [wx2, wy2]));
       }
 
       var sWs = wsScores[iterInt];
       var sBb = bbScores[iterInt];
+      var curIdx = Math.floor(clamp(iterF, 0, N - 1));
+      var curFrac = iterF >= N ? 1 : (iterF - curIdx);
+      var sWsPlot = lerp(wsScores[curIdx], wsScores[curIdx + 1], curFrac);
+      var sBbPlot = lerp(bbScores[curIdx], bbScores[curIdx + 1], curFrac);
       var curX = mapX(iterF);
       if (cursorLine) {
         cursorLine.setAttribute('x1', curX.toFixed(1));
         cursorLine.setAttribute('x2', curX.toFixed(1));
       }
-      if (plDot) { plDot.setAttribute('cx', mapX(iterInt).toFixed(1)); plDot.setAttribute('cy', mapY(sWs).toFixed(1)); }
-      if (bbDot) { bbDot.setAttribute('cx', mapX(iterInt).toFixed(1)); bbDot.setAttribute('cy', mapY(sBb).toFixed(1)); }
-      if (timeLabel) timeLabel.textContent = 'Iter ' + iterInt;
+      if (plDot) { plDot.setAttribute('cx', curX.toFixed(1)); plDot.setAttribute('cy', mapY(sWsPlot).toFixed(1)); }
+      if (bbDot) { bbDot.setAttribute('cx', curX.toFixed(1)); bbDot.setAttribute('cy', mapY(sBbPlot).toFixed(1)); }
+      if (timeLabel) timeLabel.textContent = 'Iter ' + iterInt + ' / ' + N;
       if (wsScoreLbl) wsScoreLbl.textContent = 'S=' + sWs.toFixed(2);
       if (bbScoreLbl) bbScoreLbl.textContent = 'S=' + sBb.toFixed(2);
       if (wsCh) {
-        wsCh.textContent = iterInt >= 3 ? 'Ch 36 · 149' : 'Ch 36 · 36';
-        wsCh.setAttribute('fill', iterInt >= 3 ? '#8ee8cf' : '#f29c9c');
+        wsCh.textContent = iterInt >= 9 ? 'Ch 36 · 149' : 'Ch 36 · 36';
+        wsCh.setAttribute('fill', iterInt >= 9 ? '#8ee8cf' : '#f29c9c');
       }
       if (bbCh) {
-        bbCh.textContent = iterInt >= 16 ? 'Ch 36 · 149' : 'Ch 36 · 36';
-        bbCh.setAttribute('fill', iterInt >= 16 ? '#8ee8cf' : '#e8b3a8');
+        bbCh.textContent = iterInt >= 37 ? 'Ch 36 · 149' : 'Ch 36 · 36';
+        bbCh.setAttribute('fill', iterInt >= 37 ? '#8ee8cf' : '#e8b3a8');
       }
     });
   })();

@@ -222,9 +222,9 @@ button:focus-visible {
 }
 
 .hero-pill--gold {
-    border-color: rgba(232, 168, 94, 0.55);
-    background: rgba(232, 168, 94, 0.14);
-    color: #f8d29d;
+    border-color: rgba(255, 162, 48, 0.72);
+    background: rgba(255, 138, 24, 0.16);
+    color: #ffcf7a;
 }
 
 .hero-project {
@@ -247,13 +247,21 @@ button:focus-visible {
 }
 
 .hero h1 {
-    max-width: 1120px;
+    max-width: 1180px;
     font-size: clamp(2.15rem, 3.6vw, 3.85rem);
     font-weight: 760;
     line-height: 1.12;
     letter-spacing: -0.04em;
     margin: 0 0 20px;
-    text-wrap: balance;
+    text-wrap: initial;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.hero-br {
+    display: inline;
 }
 
 .hero-accent {
@@ -1301,6 +1309,10 @@ section.block--tint {
 
     .hero h1 {
         font-size: clamp(1.9rem, 7vw, 2.75rem);
+    }
+
+    .hero-br {
+        display: none;
     }
 
     .hero-summary {
